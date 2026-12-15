@@ -1,0 +1,41 @@
+# YANKI sürüm notları
+
+Her sürümde neyin değiştiği burada kısaca yazar. Kurulum dosyası için [Releases](https://github.com/boragorkemsel/YANKI/releases) bölümüne bak.
+
+## v0.9.31
+
+- Ana ekrandaki yardım çağrısı açıklaması düzeltildi: çağrı yakındakilere hemen gider, kayıtlı yakınlara ağda görününce ya da Yardım SMS'i açıksa SMS ile ulaşır.
+
+## v0.9.30
+
+- Uygulamanın içinden güncelleme: Ayarlar > Güncellemeyi denetle. Yeni sürüm varsa uygulama kendisi indirip kurar, silip yeniden yüklemek gerekmez.
+- Yardım çağrısındaki not, yardım edecek kişilerin ekranında da görünür.
+- Fotoğraf ve ses gönderimi daha hızlı. Fotoğraf küçültme seçeneği eklendi.
+- Sohbette sesi uygulamadan dinleme. Ses ve telsiz kaydını göndermeden önce dinleyip silebilir ya da gönderebilirsin.
+
+## v0.9.29
+
+- Yardım çağrısındaki not, kayıtlı kişi olmayan yakındaki kullanıcılara da ulaşır.
+- Sesli mesaj kaydı bitince dinleme ekranı açılır. Gönder'e basmadan hiçbir şey gitmez.
+- Telsizde "Göndermeden önce dinle" seçeneği eklendi.
+
+## v0.9.28
+
+- Yardım çağrısı notu gelen çağrının ekranında, bildirimde, listede ve haritada görünür.
+- Fotoğraflar göndermeden önce küçültülür, çok daha hızlı gider.
+- Kamera düzeltildi. Fotoğraf artık tam boyutta çekiliyor.
+- Galeri telefonun kendi galeri uygulamasıyla açılır.
+- Sesli mesajlar sohbette oynatılır. Yeni kayıt ekranında süre ve ses seviyesi görünür.
+
+## v0.9.27
+
+- Fotoğraf, video ve dosyalar göndermeden önce önizleme ekranında görünür.
+- Yakındaki kişilerin yardım çağrıları "Görmezden gel" ile kapatılabilir. Geri almak mümkündür.
+
+## v0.9.26
+
+- Ayarlar'daki "Yardım SMS'i" satırı düzeltildi.
+
+## Önceki sürümler
+
+v0.9.25 ve öncesi: uygulamanın ilk sürümleri. Yardım çağrısı, şifreli mesajlaşma, telsiz, internetsiz harita ve acil durum araçları bu sürümlerde eklendi.
