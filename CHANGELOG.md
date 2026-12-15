@@ -2,6 +2,10 @@
 
 Her sürümde neyin değiştiği burada kısaca yazar. Kurulum dosyası için [Releases](https://github.com/boragorkemsel/YANKI/releases) bölümüne bak.
 
+## v0.9.32
+
+- Uygulama her açıldığında internet varsa yeni sürümü kendisi denetler ve varsa güncelleme penceresini gösterir
+
 ## v0.9.31
 
 - Ana ekrandaki yardım çağrısı açıklaması düzeltildi: çağrı yakındakilere hemen gider, kayıtlı yakınlara ağda görününce ya da Yardım SMS'i açıksa SMS ile ulaşır.
