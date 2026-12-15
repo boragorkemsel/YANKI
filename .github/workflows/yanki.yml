@@ -128,3 +128,31 @@ jobs:
           YANKI'yı zaten kullanıyorsan: Ayarlar > Güncellemeyi denetle."
           gh release delete update --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
           gh release create update update/version.json --repo "$GITHUB_REPOSITORY" --title "Uygulama içi güncelleme" --latest=false --notes "YANKI uygulaması yeni sürüm olup olmadığını bu dosyadan öğrenir. İndirme dosyası değildir. Kurulum için son sürüme bak."
+      - name: Surum notlarini CHANGELOG.md dosyasina ekle
+        run: |
+          python3 - <<'PYEOF'
+          import os, re
+          vn = os.environ["VN"]
+          try:
+              notes = open("source/UPDATE_NOTES.txt", encoding="utf-8").read().strip()
+          except OSError:
+              notes = ""
+          path = "CHANGELOG.md"
+          text = open(path, encoding="utf-8").read() if os.path.exists(path) else "# YANKI sürüm notları\n\n"
+          if notes and not re.search(r"^## v" + re.escape(vn) + r"\s*$", text, re.M):
+              block = "## v" + vn + "\n\n" + notes + "\n\n"
+              m = re.search(r"^## ", text, re.M)
+              text = text[:m.start()] + block + text[m.start():] if m else text.rstrip() + "\n\n" + block
+              open(path, "w", encoding="utf-8").write(text)
+              print("CHANGELOG.md guncellendi: v" + vn)
+          else:
+              print("CHANGELOG.md degismedi")
+          PYEOF
+          if ! git diff --quiet -- CHANGELOG.md; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add CHANGELOG.md
+            git commit -m "Sürüm notları: v${VN}"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" || echo "CHANGELOG itilemedi, derleme etkilenmez"
+          fi
