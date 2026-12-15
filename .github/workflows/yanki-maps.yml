@@ -29,10 +29,22 @@ jobs:
           ls -l planetiler.jar
       - name: Turkiye OSM verisini indir
         run: |
-          UA="Mozilla/5.0 (YANKI harita uretimi; github actions)"
-          curl -fL --retry 6 --retry-delay 15 --retry-all-errors -A "$UA" -o turkey.osm.pbf https://download.geofabrik.de/europe/turkey-latest.osm.pbf \
-            || curl -fL --retry 6 --retry-delay 15 --retry-all-errors -A "$UA" -o turkey.osm.pbf https://ftp5.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe/turkey-latest.osm.pbf
+          mkdir -p osmdl
+          # 1) Elle yuklenen dosya: bu repoda "osm-data" surumu icindeki *.osm.pbf
+          if gh release download osm-data --pattern '*.osm.pbf' --dir osmdl --clobber 2>/dev/null && ls osmdl/*.osm.pbf >/dev/null 2>&1; then
+            mv "$(ls osmdl/*.osm.pbf | head -1)" turkey.osm.pbf
+            echo "osm-data surumunden alindi"
+          else
+            # 2) Geofabrik (GitHub makinelerini bazen engelliyor)
+            UA="Mozilla/5.0 (YANKI harita uretimi; github actions)"
+            if ! curl -fL --retry 2 --retry-delay 10 --retry-all-errors --connect-timeout 30 -A "$UA" -o turkey.osm.pbf https://download.geofabrik.de/europe/turkey-latest.osm.pbf; then
+              echo "YANKI HATA OZETI: Geofabrik GitHub makinelerine kapali. Turkiye dosyasini kendi bilgisayarindan indirip repoda 'osm-data' adli bir surume yukle (adimlar kurulum notunda)."
+              exit 1
+            fi
+          fi
           ls -l turkey.osm.pbf
+          SIZE=$(stat -c%s turkey.osm.pbf)
+          if [ "$SIZE" -lt 300000000 ]; then echo "YANKI HATA OZETI: Turkiye dosyasi cok kucuk ($SIZE bayt), eksik inmis."; exit 1; fi
       - name: Turkiye vektor haritasini uret
         run: |
           java -Xmx6g -jar planetiler.jar --download --osm-path=turkey.osm.pbf --output=turkey.mbtiles --maxzoom=14 --force
@@ -204,7 +216,7 @@ jobs:
           du -sh out
       - name: Yayinla
         run: |
-          gh release view maps >/dev/null 2>&1 || gh release create maps --title "YANKI harita paketleri" --notes "Otomatik uretildi. Uygulama il paketlerini buradan indirir. Silme." --latest=false
+          gh release view maps >/dev/null 2>&1 || gh release create maps --title "Harita paketleri" --notes "YANKI uygulamasının internetsiz harita paketleri (il il). Uygulama bu dosyaları kendisi indirir, elle indirmen gerekmez." --latest=false
           gh release upload maps out/*.mbtiles --clobber
           gh release upload maps out/index.json --clobber
           echo "Tamam. Paket sayisi: $(ls out/*.mbtiles | wc -l)"

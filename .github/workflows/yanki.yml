@@ -120,9 +120,11 @@ jobs:
         run: |
           NOTES="$(cat source/UPDATE_NOTES.txt 2>/dev/null || true)"
           gh release delete "v${VN}" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "v${VN}" output/* --repo "$GITHUB_REPOSITORY" --title "YANKI v${VN}" --latest --notes "YANKI v${VN} kurulum dosyasi (APK). Bu surumde yeni olanlar:
+          gh release create "v${VN}" output/* --repo "$GITHUB_REPOSITORY" --title "YANKI v${VN}" --latest --notes "YANKI v${VN} Android kurulum dosyası. APK dosyasını telefonuna indirip kurabilirsin.
+
+          Bu sürümde yeni olanlar:
           ${NOTES}
 
-          Zaten YANKI kullaniyorsan uygulamanin Ayarlar bolumunden Guncellemeyi denetle."
+          YANKI'yı zaten kullanıyorsan: Ayarlar > Güncellemeyi denetle."
           gh release delete update --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
-          gh release create update update/version.json --repo "$GITHUB_REPOSITORY" --title "Guncelleme bilgisi" --latest=false --notes "Uygulamanin guncelleme kontrolu bu dosyayi okur. Silme."
+          gh release create update update/version.json --repo "$GITHUB_REPOSITORY" --title "Uygulama içi güncelleme" --latest=false --notes "YANKI uygulaması yeni sürüm olup olmadığını bu dosyadan öğrenir. İndirme dosyası değildir. Kurulum için son sürüme bak."
