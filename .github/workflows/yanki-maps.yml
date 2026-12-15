@@ -1,0 +1,210 @@
+name: YANKI harita paketleri
+# Bir kez elle calistir: Actions > "YANKI harita paketleri" > Run workflow. Yaklasik 30-60 dk surer.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  maps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Shapely
+        run: pip install shapely
+      - name: Planetiler indir
+        run: |
+          curl -fL --retry 4 -o planetiler.jar https://github.com/onthegomap/planetiler/releases/latest/download/planetiler.jar
+          ls -l planetiler.jar
+      - name: Turkiye OSM verisini indir
+        run: |
+          UA="Mozilla/5.0 (YANKI harita uretimi; github actions)"
+          curl -fL --retry 6 --retry-delay 15 --retry-all-errors -A "$UA" -o turkey.osm.pbf https://download.geofabrik.de/europe/turkey-latest.osm.pbf \
+            || curl -fL --retry 6 --retry-delay 15 --retry-all-errors -A "$UA" -o turkey.osm.pbf https://ftp5.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe/turkey-latest.osm.pbf
+          ls -l turkey.osm.pbf
+      - name: Turkiye vektor haritasini uret
+        run: |
+          java -Xmx6g -jar planetiler.jar --download --osm-path=turkey.osm.pbf --output=turkey.mbtiles --maxzoom=14 --force
+          ls -l turkey.mbtiles
+      - name: Il sinirlarini indir
+        run: curl -fL --retry 4 -o provinces.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson
+      - name: Illere bol
+        run: |
+          cat > split_provinces.py <<'YANKI_SPLIT'
+          """Split a country MBTiles (vector, gzip MVT) into one small MBTiles per province.
+
+          Usage: split_provinces.py COUNTRY.mbtiles PROVINCES.geojson OUTDIR [MINZ] [MAXZ]
+
+          Only tiles that touch the (slightly buffered) province polygon are copied, and identical tiles are stored once.
+          Writes OUTDIR/<id>.mbtiles and OUTDIR/index.json.
+          """
+          import json
+          import math
+          import os
+          import sqlite3
+          import sys
+          import time
+
+          from shapely.geometry import box, shape
+          from shapely.prepared import prep
+
+          TR = str.maketrans({"ç": "c", "Ç": "c", "ğ": "g", "Ğ": "g", "ı": "i", "İ": "i", "I": "i", "ö": "o", "Ö": "o",
+                              "ş": "s", "Ş": "s", "ü": "u", "Ü": "u", "â": "a", "î": "i", "û": "u"})
+          RENAME = {"icel": "Mersin", "afyon": "Afyonkarahisar", "k. maras": "Kahramanmaraş", "kinkkale": "Kırıkkale",
+                    "gümüshane": "Gümüşhane", "kirikkale": "Kırıkkale", "kahramanmaras": "Kahramanmaraş",
+                    "zinguldak": "Zonguldak", "sirnak": "Şırnak", "istanbul": "İstanbul", "izmir": "İzmir"}
+
+
+          def slug(name):
+              s = name.translate(TR).lower()
+              out = "".join(ch if ch.isalnum() else "-" for ch in s)
+              while "--" in out:
+                  out = out.replace("--", "-")
+              return out.strip("-")
+
+
+          def tile_x(lon, z):
+              return int(math.floor((lon + 180.0) / 360.0 * (1 << z)))
+
+
+          def tile_y(lat, z):
+              lat = max(-85.0511, min(85.0511, lat))
+              r = math.radians(lat)
+              return int(math.floor((1.0 - math.log(math.tan(r) + 1.0 / math.cos(r)) / math.pi) / 2.0 * (1 << z)))
+
+
+          def lat_of(y, z):
+              return math.degrees(math.atan(math.sinh(math.pi * (1 - 2.0 * y / (1 << z)))))
+
+
+          def tiles_for(poly, prepared, z):
+              w, s, e, n = poly.bounds
+              n2 = 1 << z
+              x0, x1 = max(0, tile_x(w, z)), min(n2 - 1, tile_x(e, z))
+              y0, y1 = max(0, tile_y(n, z)), min(n2 - 1, tile_y(s, z))
+              for x in range(x0, x1 + 1):
+                  lon0 = x / n2 * 360.0 - 180.0
+                  lon1 = (x + 1) / n2 * 360.0 - 180.0
+                  for y in range(y0, y1 + 1):
+                      if prepared.intersects(box(lon0, lat_of(y + 1, z), lon1, lat_of(y, z))):
+                          yield x, y
+
+
+          def province_name(props):
+              for k in ("name_tr", "name_local", "name"):
+                  v = props.get(k)
+                  if v:
+                      v = str(v).strip()
+                      return RENAME.get(v.lower(), v)
+              return None
+
+
+          def load_provinces(path):
+              data = json.load(open(path, encoding="utf-8"))
+              out = {}
+              for f in data["features"]:
+                  p = f.get("properties") or {}
+                  if (p.get("iso_a2") or p.get("ISO_A2") or "").upper() != "TR" and (p.get("admin") or "").lower() not in ("turkey", "türkiye"):
+                      continue
+                  name = province_name(p)
+                  if not name or not f.get("geometry"):
+                      continue
+                  g = shape(f["geometry"]).buffer(0)
+                  if name in out:
+                      g = out[name].union(g)
+                  out[name] = g
+              return out
+
+
+          def main():
+              src_path, geo_path, outdir = sys.argv[1:4]
+              minz = int(sys.argv[4]) if len(sys.argv) > 4 else 8
+              maxz = int(sys.argv[5]) if len(sys.argv) > 5 else 14
+              os.makedirs(outdir, exist_ok=True)
+              src = sqlite3.connect(src_path)
+              meta = dict(src.execute("SELECT name, value FROM metadata").fetchall())
+              provinces = load_provinces(geo_path)
+              print("provinces found:", len(provinces), flush=True)
+              if len(provinces) < 70:
+                  print("WARNING: expected ~81 provinces", flush=True)
+              stamp = time.strftime("%Y-%m-%d", time.gmtime())
+              index = []
+              for name, geom in sorted(provinces.items(), key=lambda kv: slug(kv[0])):
+                  t0 = time.time()
+                  pid = slug(name)
+                  poly = geom.buffer(0.02)  # ~2 km safety margin so border areas are complete
+                  prepared = prep(poly)
+                  path = os.path.join(outdir, pid + ".mbtiles")
+                  if os.path.exists(path):
+                      os.remove(path)
+                  db = sqlite3.connect(path)
+                  db.executescript("""
+                      PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;
+                      CREATE TABLE metadata (name text, value text);
+                      CREATE TABLE tiles_data (tile_data_id integer primary key, tile_data blob);
+                      CREATE TABLE tiles_shallow (zoom_level integer, tile_column integer, tile_row integer, tile_data_id integer,
+                          PRIMARY KEY (zoom_level, tile_column, tile_row)) WITHOUT ROWID;
+                      CREATE VIEW tiles AS SELECT s.zoom_level AS zoom_level, s.tile_column AS tile_column, s.tile_row AS tile_row,
+                          d.tile_data AS tile_data FROM tiles_shallow s JOIN tiles_data d ON s.tile_data_id = d.tile_data_id;
+                  """)
+                  seen = {}
+                  count = 0
+                  db.execute("BEGIN")
+                  for z in range(minz, maxz + 1):
+                      n2 = 1 << z
+                      for x, y in tiles_for(poly, prepared, z):
+                          row = src.execute("SELECT tile_data FROM tiles WHERE zoom_level=? AND tile_column=? AND tile_row=?",
+                                            (z, x, n2 - 1 - y)).fetchone()
+                          if row is None or row[0] is None:
+                              continue
+                          data = bytes(row[0])
+                          tid = seen.get(data)
+                          if tid is None:
+                              tid = len(seen) + 1
+                              seen[data] = tid
+                              db.execute("INSERT INTO tiles_data VALUES (?,?)", (tid, data))
+                          db.execute("INSERT INTO tiles_shallow VALUES (?,?,?,?)", (z, x, n2 - 1 - y, tid))
+                          count += 1
+                  w, s, e, n = poly.bounds
+                  keep = {k: v for k, v in meta.items() if k in ("format", "attribution", "version", "description", "type", "json")}
+                  keep.update({"name": name, "bounds": "%.5f,%.5f,%.5f,%.5f" % (w, s, e, n), "minzoom": str(minz), "maxzoom": str(maxz),
+                               "center": "%.5f,%.5f,%d" % ((w + e) / 2, (s + n) / 2, minz + 2), "updated": stamp})
+                  db.executemany("INSERT INTO metadata VALUES (?,?)", list(keep.items()))
+                  db.execute("COMMIT")
+                  db.close()
+                  size = os.path.getsize(path)
+                  if count == 0:
+                      os.remove(path)
+                      print("skip (no tiles):", name, flush=True)
+                      continue
+                  index.append({"id": pid, "name": name, "file": pid + ".mbtiles", "size": size, "tiles": count,
+                                "bbox": [round(w, 4), round(s, 4), round(e, 4), round(n, 4)]})
+                  print("%-18s %8.1f MB  %7d tiles  %4.1fs" % (name, size / 1048576.0, count, time.time() - t0), flush=True)
+              with open(os.path.join(outdir, "index.json"), "w", encoding="utf-8") as f:
+                  json.dump({"version": 1, "updated": stamp, "minzoom": minz, "maxzoom": maxz, "packs": index}, f, ensure_ascii=False)
+              print("packs:", len(index), "total MB: %.1f" % (sum(p["size"] for p in index) / 1048576.0), flush=True)
+
+
+          if __name__ == "__main__":
+              main()
+          YANKI_SPLIT
+          python split_provinces.py turkey.mbtiles provinces.geojson out 8 14
+          ls -l out | head -100
+          du -sh out
+      - name: Yayinla
+        run: |
+          gh release view maps >/dev/null 2>&1 || gh release create maps --title "YANKI harita paketleri" --notes "Otomatik uretildi. Uygulama il paketlerini buradan indirir. Silme." --latest=false
+          gh release upload maps out/*.mbtiles --clobber
+          gh release upload maps out/index.json --clobber
+          echo "Tamam. Paket sayisi: $(ls out/*.mbtiles | wc -l)"
