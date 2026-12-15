@@ -2,6 +2,12 @@
 
 Her sürümde neyin değiştiği burada kısaca yazar. Kurulum dosyası için [Releases](https://github.com/boragorkemsel/YANKI/releases) bölümüne bak.
 
+## v0.9.33
+
+- Telsizde her konuşma artık göndermeden önce dinleme ekranından geçer, aç/kapat ayarı kaldırıldı
+- Telsizde sağ üstteki çöp kutusu tuşuyla biriken konuşmalar tek seferde silinir
+- Ana sayfada bağlı kişi sayısı, pil ve konum bilgisi yardım butonunun üstüne alındı
+
 ## v0.9.32
 
 - Uygulama her açıldığında internet varsa yeni sürümü kendisi denetler ve varsa güncelleme penceresini gösterir
