@@ -2,6 +2,13 @@
 
 Her sürümde neyin değiştiği burada kısaca yazar. Kurulum dosyası için [Releases](https://github.com/boragorkemsel/YANKI/releases) bölümüne bak.
 
+## v0.9.34
+
+- Yardım bekleniyor ekranında çağrının nereye kadar ulaştığı adım adım görünür: yayında, yakında kaç cihaz, kaç kişi bağlı, kayıtlı yakınlar, SMS
+- Telsizde konuşurken canlı ses dalgası, kayıtlarda gerçek ses dalgası var. Göndermeden önce dinlerken süre görünür, dalgaya dokunarak istediğin yerden dinleyebilirsin
+- Haritada kişi kartı yenilendi: durum etiketi, büyük mesafe ve yön, kartın rengi kişiye göre değişir
+- Açılış rehberine "Yardım nasıl çağrılır?" adımı eklendi
+
 ## v0.9.33
 
 - Telsizde her konuşma artık göndermeden önce dinleme ekranından geçer, aç/kapat ayarı kaldırıldı
