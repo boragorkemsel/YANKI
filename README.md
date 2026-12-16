@@ -28,6 +28,8 @@ Büyük bir depremde baz istasyonları ve internet çoğu zaman ilk saatlerde ç
 
 **İnternetsiz harita.** İlini internet varken indirirsen sokaklar, hastaneler, eczaneler ve açık alanlar internetsiz de görünür. Yakınındaki kişilerin konumu haritada mesafe ve yönle gösterilir. En yakın hastane, eczane, itfaiye, polis ve toplanma alanını bulur, yürüyüş rotası çizer.
 
+**Kurtarma ekibi ekranı.** Destek sekmesi yardım çağrılarını önem ve yakınlık sırasına dizer. Yardıma giden "Yoldayım", ulaşan "Ulaştım" der; bu işaret ağda yayılır, böylece yardımcılar aynı yere ikişer kişi gitmez. Haritada çağrılar durumuna göre renklenir, yoğun bölgeler sayılı baloncukta toplanır. Yardım isteyen de kaç kişinin yolda olduğunu görür. İşaretler çağrıyı asla silmez, sadece etiketler.
+
 **Enkaz arama araçları.** Sıcak-soğuk yön bulucu, birine doğru ilerlemeni sağlar. Arama haritasında taranan yerleri işaretlersin.
 
 **Kayıp kişi bildirimi.** Küçük bir fotoğrafla kayıp ilanı ağda yayılır. Gören kişi "Gördüm" notu bırakır, not geri döner.
@@ -40,15 +42,14 @@ Büyük bir depremde baz istasyonları ve internet çoğu zaman ilk saatlerde ç
 
 YANKI, Google'ın Nearby Connections altyapısını kullanır ve telefonları kümeler hâlinde birbirine bağlar. Bağlandığın kişileri bir kez doğrularsın. Yardım çağrıları imzalı paketler olarak komşu telefonlara iletilir. İmzayı yalnızca çağrıyı başlatan telefon atabilir, ağ sahte çağrıyı kabul etmez. Paketler eski ya da fazla sık gelirse atılır.
 
-Mesajların ve konumun internete gitmez. İnternet izni yalnızca harita karolarını, harita paketlerini ve yeni sürüm denetimini indirmek içindir.
+Mesajların ve konumun internete gitmez. İnternet izni yalnızca harita karolarını indirmek içindir.
 
 ## Kurulum
 
 1. [Releases](https://github.com/boragorkemsel/YANKI/releases/latest) sayfasından son `.apk` dosyasını indir.
 2. Dosyayı aç ve "bilinmeyen kaynaklardan yükleme" iznini ver. Play Protect uyarırsa "Yine de yükle" de.
 3. Açılışta adını yaz ve izinleri ver: yakındaki cihazlar, konum, bildirim, mikrofon.
-4. Sonraki sürümleri uygulamanın içinden kurarsın: Ayarlar > Güncellemeyi denetle.
-5. **Afet olmadan önce** yakınlarına da uygulamayı kurdur, birbirinizi kişi olarak ekleyin ve ilinin haritasını indir.
+4. **Afet olmadan önce** yakınlarına da uygulamayı kurdur, birbirinizi kişi olarak ekleyin ve ilinin haritasını indir.
 
 Ağın çalışması için telefonunda Bluetooth ve Wi-Fi açık olmalı. Uygulama Google Play hizmetleri ister, Google hizmeti olmayan Huawei cihazlarında çalışmaz.
 
@@ -59,9 +60,16 @@ Ağın çalışması için telefonunda Bluetooth ve Wi-Fi açık olmalı. Uygula
 - Telefon pil tasarrufu uygulamayı arka planda kapatabilir. Uygulamayı açık tutmak en güvenli yoldur.
 - Henüz Google Play'de yok, kurulum yukarıdaki gibi yapılır.
 
-## Sürümler
+## Geliştirme
 
-Kaynak kod bu depoda açık yayımlanmaz. Depodaki `kaynak/src.enc` dosyası şifrelidir; kurulum dosyası (APK) GitHub Actions ile derlenip Releases bölümüne konur. APK her sürümde aynı anahtarla imzalanır, bu yüzden uygulama içinden güncellenebilir. Sürüm geçmişi: [CHANGELOG.md](CHANGELOG.md).
+Proje Android Studio ile açılır. Arayüz kod ile yazılmıştır, XML yerleşim yoktur. Şifreleme, yönlendirme ve veri yapıları `core` modülündedir ve Android'siz test edilebilir.
+
+```
+bash test-core.sh          # çekirdek birim testleri
+gradle :app:assembleDebug  # APK
+```
+
+APK, `.github/workflows` altındaki GitHub Actions iş akışıyla derlenir. Debug imzası derlemeler arasında değiştiği için güncellemede uygulamayı silip yeniden kurmak gerekebilir, bu uygulama verisini ve kimliği siler. Sürüm geçmişi: [CHANGELOG.md](CHANGELOG.md).
 
 Harita verisi © OpenStreetMap katkıcıları (ODbL). Temel harita: Natural Earth.
 
