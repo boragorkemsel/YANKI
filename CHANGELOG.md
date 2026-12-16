@@ -2,6 +2,22 @@
 
 Her sürümde neyin değiştiği burada kısaca yazar. Kurulum dosyası için [Releases](https://github.com/boragorkemsel/YANKI/releases) bölümüne bak.
 
+## v0.9.37
+
+- Destek ekranı kurtarma ekibi için yenilendi: çağrılar önem sırasına göre listeleniyor, "Öncelik / Yakın / Yeni" ile sıralamayı değiştirebilirsin
+- Yardıma gidiyorsan "Yoldayım", ulaştığında "Ulaştım" diye işaretle. Çevrendeki diğer yardımcılar kimin yolda olduğunu ve kime ulaşıldığını görür, aynı yere iki kişi gitmez
+- Yardım isteyen kişi de ekranında kaç kişinin yolda olduğunu görür
+- Ulaşılan çağrılar ayrı bir listeye katlanır. Çağrı hâlâ açıksa listeye geri döner
+- Haritada çağrılar durumuna göre renkli: kırmızı bekliyor, turuncu yolda, yeşilimsi ulaşıldı. Yakın çağrılar sayılı tek baloncukta toplanır, dokununca yakınlaşır
+- Haritanın üstünde çağrı özeti çıkıyor, dokununca tüm çağrılar ekrana sığar. Destek ekranının sağ üstündeki harita düğmesi de aynı işi yapar
+- Konum bulma iyileştirildi: GPS, Wi-Fi ve şebeke konumları artık tek bir konumda birleşiyor. Zayıf bir konum iyi GPS'in yerini almıyor, harita ve yardım çağrısındaki nokta titremiyor
+- Yardım çağrısı için eski konum seçilirken artık hem doğruluğa hem yaşına bakılıyor
+- "Kesin konum" kapalıysa uygulama bunu söylüyor ve nereden açılacağını gösteriyor
+- Açılış rehberindeki yardım animasyonu düzeltildi: buton yazısı taşmıyor, çağrı gidince "İLETİLDİ" yazıyor
+- Ana sayfada yardım butonunun altındaki açıklama kısaltıldı
+- Yardım bekleniyor ekranında çağrının nereye kadar ulaştığı adım adım görünür
+- Telsizde canlı ve kayıtlı ses dalgası, haritada yenilenmiş kişi kartı
+
 ## v0.9.34
 
 - Yardım bekleniyor ekranında çağrının nereye kadar ulaştığı adım adım görünür: yayında, yakında kaç cihaz, kaç kişi bağlı, kayıtlı yakınlar, SMS
