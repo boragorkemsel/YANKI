@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YANKI acil yardım ağı</title>
+<meta name="claude:search" content="Tanıtım sitesi: YANKI, internet ve şebeke olmadan telefonlar arasında çalışan Android acil yardım uygulaması. Koyu gece temalı, turuncu vurgulu bir sayfa; yardım düğmesi animasyonu, kaydırarak izlenen nasıl çalışır sahnesi, tanıtım videosu, kurtarma ekibi ekranı ve indirme bağlantıları var. Deprem afet iletişim ağı, mesh ağı tanıtımı olarak da bilinir.">
+<meta name="description" content="YANKI: şebeke ve internet olmadan çalışan acil yardım ağı. Yardım düğmesine bas, çağrın yakındaki telefonlara ulaşsın.">
+<meta name="theme-color" content="#070b11">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+/* Plan: one night world. Signal orange is the app's own colour; red = call, amber = on the way, teal = reached.
+   Layout: left-aligned text columns, one big interactive "echo" in the hero, a sticky scene for the story. */
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";src:url(assets/fonts/instrument-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";src:url(assets/fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bg:#070b11; --panel:#101823; --panel2:#152030; --line:#243142; --ink:#eef2f6; --mute:#a4b2c4;
+  --signal:#ff8738; --call:#ef4444; --way:#f59e0b; --ok:#14b8a6;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --gut:clamp(18px,5vw,56px); --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#111c29 0,transparent 35rem),var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font:600 16px/1 var(--body);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{background:var(--panel2);border-color:#2b3a50}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:#1a0c02}
+.btn.primary:hover{background:#ff8b3d;border-color:#ff8b3d}
+.btn svg{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:rgba(7,11,17,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 21px/1 var(--display);letter-spacing:.08em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+.top nav a:hover{color:var(--ink);background:var(--panel)}
+.top .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media (max-width:880px){.top nav{display:none}.top .btn.ghost{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.png" alt="" width="34" height="34">YANKI</a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#video">Video</a>
+      <a href="#ekip">Kurtarma ekibi</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#sss">SSS</a>
+      <a href="#indir">İndir</a>
+    </nav>
+    <a class="btn ghost" href="https://github.com/boragorkemsel/YANKI" rel="noopener">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{padding:clamp(28px,6vw,64px) 0 clamp(32px,6vw,72px);position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.3vw,92px);font-weight:800;line-height:.92;letter-spacing:-.035em}
+.hero h1 .l1{display:block;color:var(--mute)}
+.echoword{position:relative;display:block;width:max-content;max-width:100%;color:var(--ink);margin-top:.06em}
+.echoword::before,.echoword::after,.echoword i{content:attr(data-t);position:absolute;left:0;top:0;pointer-events:none;color:transparent;-webkit-text-stroke:1.5px var(--signal);white-space:nowrap}
+.echoword::before{transform:translateY(.82em) scaleY(-1) ;opacity:.0}
+.echoword i{font-style:normal;animation:ech 3.6s cubic-bezier(.2,.6,.2,1) infinite}
+.echoword i:nth-of-type(2){animation-delay:.28s}
+.echoword i:nth-of-type(3){animation-delay:.56s}
+.echoword::after{display:none}
+@keyframes ech{0%{opacity:.7;transform:translate(0,0)}60%{opacity:0;transform:translate(.06em,.06em) scale(1.06)}100%{opacity:0;transform:translate(.06em,.06em) scale(1.06)}}
+.hero .lead{margin-top:clamp(20px,3vw,32px);font-size:clamp(18px,2.1vw,22px);color:#c6d0dd;max-width:34em;line-height:1.5}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px}
+.hero .facts li{display:flex;align-items:center;gap:8px}
+.hero .facts li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal)}
+.echo-box{position:relative;aspect-ratio:1/1;width:100%;max-width:600px;justify-self:center}
+.echo-box canvas{width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.echo-hint{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:14px;color:var(--mute);pointer-events:none}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.echo-box{max-width:460px;order:2}.hero .cta .btn,.getbox .cta .btn{flex:1 1 100%;justify-content:center}}
+</style>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div>
+      <h1 id="h-hero"><span class="l1">Şebeke yok.</span><span class="echoword" data-t="YANKI var.">YANKI var.<i aria-hidden="true" data-t="YANKI var."></i><i aria-hidden="true" data-t="YANKI var."></i><i aria-hidden="true" data-t="YANKI var."></i></span></h1>
+      <p class="lead">Deprem gibi bir afette telefonlar birbirini bulur. Yardım düğmesine basılı tutarsın, çağrın konumunla birlikte yakındaki herkese ulaşır. İnternet de baz istasyonu da gerekmez.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/boragorkemsel/YANKI/releases/latest" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+          Android için indir
+        </a>
+        <a class="btn" href="#video">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          Tanıtım videosu
+        </a>
+      </div>
+      <ul class="facts">
+        <li>Bluetooth ve Wi-Fi ile çalışır</li>
+        <li>Hesap açmazsın</li>
+        <li>Android 8 ve üstü</li>
+      </ul>
+    </div>
+    <div class="echo-box">
+      <canvas id="echo" aria-hidden="true"></canvas>
+      <p class="sr">Animasyon: kırmızı yardım düğmesine basılı tutulunca çağrı dalgalar halinde çevredeki telefonlara yayılır ve bir yardımcı yola çıkar.</p>
+      <div class="echo-hint" id="echoHint">Kırmızı düğmeye basılı tut. Dene.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NASIL ÇALIŞIR ============ -->
+<style>
+.how{padding:clamp(28px,5vh,56px) 0;border-top:1px solid var(--line)}
+.how h2,.sec-h{font-size:clamp(30px,4vw,52px)}
+.how .intro{margin-top:16px;color:var(--mute);max-width:34em}
+.story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);margin-top:clamp(24px,4vw,48px)}
+.steps{display:block}
+.step{scroll-snap-align:center;min-height:56vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;opacity:.38;transition:opacity .4s}
+.step.on{opacity:1}
+.step .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--signal);color:var(--signal);font:700 17px/1 var(--display);margin-bottom:18px;transition:background .3s,color .3s}
+.step.on .n{background:var(--signal);color:#1a0c02}
+.step h3{font-size:clamp(30px,3.6vw,46px)}
+.step p{margin-top:14px;color:#c0cad8;max-width:28em;font-size:18px;line-height:1.55}
+.stage{--sh:min(460px,calc(100vh - 150px));position:sticky;top:max(76px,calc(38px + 50vh - var(--sh)/2));align-self:start;height:var(--sh);width:100%;display:grid;place-items:center;border:1px solid var(--line);border-radius:28px;background:radial-gradient(120% 90% at 20% 100%,#14202e 0,#0a1018 55%,#080c13 100%);overflow:hidden}
+.stage svg{width:100%;height:100%;display:block}
+@media (max-width:860px){
+  .story{grid-template-columns:1fr}
+  .stage{position:sticky;top:72px;z-index:5;height:auto;aspect-ratio:636/400;order:-1;border-radius:20px;background:#0a1018}
+  .step{min-height:48vh}
+}
+/* scene */
+.ph rect.body{fill:#0d141d;stroke:#2a384b;stroke-width:2;transition:stroke .5s,fill .5s}
+.ph rect.scr{fill:#101a26;transition:fill .5s}
+.ph .glow{opacity:0;transition:opacity .5s}
+.ph.on rect.body{stroke:var(--signal);fill:#1a130d}
+.ph.on rect.scr{fill:#2a1a0c}
+.ph.on .glow{opacity:1}
+.ph.amber rect.body{stroke:var(--way)}
+.ph .tag{font:600 13px var(--body);fill:var(--mute)}
+.lk{stroke:#2a384b;stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s ease,stroke .4s}
+.lk.on{stroke-dashoffset:0;stroke:#ff9a4d;filter:drop-shadow(0 0 5px rgba(255,122,31,.75))}
+.lt{font:600 12px var(--body);fill:#ffb27a;opacity:0;transition:opacity .4s}
+.lt.on{opacity:1}
+#cnt{opacity:0;transition:opacity .4s}
+.stage[data-step="2"] #cnt{opacity:1}
+.pulse-ring{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:57;stroke-dashoffset:57}
+.stage[data-step="1"] .pulse-ring{animation:hold 2.6s ease-in-out infinite}
+@keyframes hold{0%{stroke-dashoffset:57}58%,100%{stroke-dashoffset:0}}
+.cap{font:600 15px var(--body);fill:var(--ink);opacity:0;transition:opacity .5s}
+.stage[data-step="1"] #cap1,.stage[data-step="2"] #cap2,.stage[data-step="3"] #cap3{opacity:1}
+.pkt{fill:var(--signal);opacity:0}
+.pkt.back{fill:var(--way)}
+.chip-svg{opacity:0;transition:opacity .4s,transform .4s;transform:translateY(6px)}
+.chip-svg.show{opacity:1;transform:none}
+</style>
+<section class="how" id="nasil" aria-labelledby="h-how">
+  <div class="wrap">
+    <h2 id="h-how" class="sec-h">Üç adımda yardım çağrısı</h2>
+    <p class="intro">Kaydırdıkça çağrının nasıl ilerlediğini izle.</p>
+    <div class="story">
+      <div class="steps">
+        <article class="step on" data-step="1">
+          <div class="n">1</div>
+          <h3>Düğmeye basılı tut</h3>
+          <p>Bir buçuk saniye basılı tutman yeter. Cebinde yanlışlıkla basılmaz. Durumunu seç, istersen kısa bir not yaz ve gönder.</p>
+        </article>
+        <article class="step" data-step="2">
+          <div class="n">2</div>
+          <h3>Telefonlar birbirini bulur</h3>
+          <p>Yakındaki YANKI telefonları Bluetooth ve Wi-Fi ile kendiliğinden bağlanır. Aralarında internet ya da baz istasyonu yok.</p>
+        </article>
+        <article class="step" data-step="3">
+          <div class="n">3</div>
+          <h3>Çağrı telefondan telefona atlar</h3>
+          <p>Çağrın konumunla birlikte altı atlamaya kadar ilerler. Yardıma giden "Yoldayım" der, sen ekranında kaç kişinin geldiğini görürsün.</p>
+        </article>
+      </div>
+      <div class="stage" id="stage" data-step="1">
+        <svg viewBox="14 16 636 400" role="img" aria-label="Altı telefonun zincirleme bağlandığı çizim: soldaki telefondan çıkan çağrı sağdaki telefona ulaşır, o da yola çıktığını bildirir.">
+          <defs>
+            <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff7a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a1f" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g id="links">
+            <path class="lk" pathLength="1" d="M92 330 L196 205"/>
+            <path class="lk" pathLength="1" d="M196 205 L306 315"/>
+            <path class="lk" pathLength="1" d="M306 315 L416 195"/>
+            <path class="lk" pathLength="1" d="M416 195 L516 305"/>
+            <path class="lk" pathLength="1" d="M516 305 L574 165"/>
+          </g>
+          <g id="phones">
+            <g class="ph" id="p0" transform="translate(92 330)"><circle class="glow" r="70" fill="url(#gl)"/><rect class="body" x="-24" y="-40" width="48" height="80" rx="10"/><rect class="scr" x="-19" y="-33" width="38" height="66" rx="6"/>
+              <circle cx="0" cy="2" r="12" fill="#ef4444"/><circle class="pulse-ring" cx="0" cy="2" r="9" transform="rotate(-90 0 2)"/>
+              <text class="tag" y="62" text-anchor="middle">Sen</text></g>
+            <g class="ph" id="p1" transform="translate(196 205)"><circle class="glow" r="60" fill="url(#gl)"/><rect class="body" x="-22" y="-36" width="44" height="72" rx="9"/><rect class="scr" x="-17" y="-30" width="34" height="60" rx="5"/><rect x="-10" y="-18" width="20" height="3" rx="1.5" fill="#33445a"/><rect x="-10" y="-10" width="14" height="3" rx="1.5" fill="#33445a"/></g>
+            <g class="ph" id="p2" transform="translate(306 315)"><circle class="glow" r="60" fill="url(#gl)"/><rect class="body" x="-22" y="-36" width="44" height="72" rx="9"/><rect class="scr" x="-17" y="-30" width="34" height="60" rx="5"/><rect x="-10" y="-18" width="20" height="3" rx="1.5" fill="#33445a"/><rect x="-10" y="-10" width="14" height="3" rx="1.5" fill="#33445a"/></g>
+            <g class="ph" id="p3" transform="translate(416 195)"><circle class="glow" r="60" fill="url(#gl)"/><rect class="body" x="-22" y="-36" width="44" height="72" rx="9"/><rect class="scr" x="-17" y="-30" width="34" height="60" rx="5"/><rect x="-10" y="-18" width="20" height="3" rx="1.5" fill="#33445a"/><rect x="-10" y="-10" width="14" height="3" rx="1.5" fill="#33445a"/></g>
+            <g class="ph" id="p4" transform="translate(516 305)"><circle class="glow" r="60" fill="url(#gl)"/><rect class="body" x="-22" y="-36" width="44" height="72" rx="9"/><rect class="scr" x="-17" y="-30" width="34" height="60" rx="5"/><rect x="-10" y="-18" width="20" height="3" rx="1.5" fill="#33445a"/><rect x="-10" y="-10" width="14" height="3" rx="1.5" fill="#33445a"/></g>
+            <g class="ph" id="p5" transform="translate(574 165)"><circle class="glow" r="64" fill="url(#gl)"/><rect class="body" x="-22" y="-36" width="44" height="72" rx="9"/><rect class="scr" x="-17" y="-30" width="34" height="60" rx="5"/><rect x="-10" y="-18" width="20" height="3" rx="1.5" fill="#33445a"/><rect x="-10" y="-10" width="14" height="3" rx="1.5" fill="#33445a"/>
+              <text class="tag" x="14" y="60" text-anchor="start">Yardımcı</text></g>
+          </g>
+          <g id="lbls">
+            <text class="lt" x="150" y="306" text-anchor="start">Bluetooth</text>
+            <text class="lt" x="264" y="246" text-anchor="start">Wi-Fi</text>
+            <text class="lt" x="374" y="284" text-anchor="start">Bluetooth</text>
+            <text class="lt" x="478" y="236" text-anchor="start">Wi-Fi</text>
+            <text class="lt" x="550" y="330" text-anchor="start">Bluetooth</text>
+          </g>
+          <g id="disc"></g>
+          <g id="cnt" transform="translate(320 80)"><rect x="-86" y="-15" width="172" height="30" rx="15" fill="#1a130d" stroke="#9a5a24"/><text id="cntT" y="5" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="14" fill="#ffb27a">Telefonlar aranıyor…</text></g>
+          <circle class="pkt" id="pkt" r="7" cx="0" cy="0"/>
+          <circle class="pkt back" id="pktb" r="7" cx="0" cy="0"/>
+          <g class="chip-svg" id="chipWay" transform="translate(574 92)"><rect x="-44" y="-14" width="88" height="28" rx="14" fill="#2a1f08" stroke="#f59e0b"/><text y="5" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="14" fill="#fbbf24">Yoldayım</text></g>
+          <g class="chip-svg" id="chipMe" transform="translate(88 262)"><rect x="-46" y="-14" width="92" height="28" rx="14" fill="#2a1f08" stroke="#f59e0b"/><text y="5" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="14" fill="#fbbf24">1 kişi yolda</text></g>
+          <text class="cap" id="cap1" x="320" y="48" text-anchor="middle">Bir buçuk saniye basılı tut</text>
+          <text class="cap" id="cap2" x="320" y="48" text-anchor="middle">Bluetooth ve Wi-Fi ile bağlanır</text>
+          <text class="cap" id="cap3" x="320" y="48" text-anchor="middle">Altı atlamaya kadar ilerler</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VİDEO ============ -->
+<style>
+.video{padding:clamp(28px,5vh,56px) 0;border-top:1px solid var(--line);background:linear-gradient(180deg,#0a1119 0,var(--bg) 100%)}
+.video .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
+.video .head p{color:var(--mute);max-width:26em}
+.vframe{position:relative;width:min(100%,calc((100vh - 260px)*16/9));margin:clamp(16px,3vh,28px) auto 0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 40px 120px -40px rgba(255,122,31,.28);aspect-ratio:16/9}
+.vframe video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain}
+</style>
+<section class="video" id="video" aria-labelledby="h-video">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-video" class="sec-h">YANKI bir dakikada</h2>
+      <p>Depremde şebeke düşünce ne olur, YANKI neyi değiştirir. 1 dakika 4 saniye.</p>
+    </div>
+    <div class="vframe">
+      <video controls playsinline preload="none" poster="assets/poster.jpg" aria-label="YANKI tanıtım videosu">
+        <source src="assets/yanki-tanitim.mp4" type="video/mp4">
+        Tarayıcın videoyu oynatamıyor. <a href="assets/yanki-tanitim.mp4">Videoyu indir.</a>
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KURTARMA EKİBİ ============ -->
+<style>
+.team{padding:clamp(28px,5vh,56px) 0;border-top:1px solid var(--line)}
+.team .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.team .sec-h{font-size:clamp(30px,3.7vw,48px)}
+.team .txt p{margin-top:18px;color:#c0cad8;max-width:31em}
+.team ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.team li{display:grid;grid-template-columns:14px 1fr;gap:14px;align-items:start}
+.team li::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:9px}
+.team li:nth-child(1)::before{background:var(--call)}
+.team li:nth-child(2)::before{background:var(--way)}
+.team li:nth-child(3)::before{background:var(--ok)}
+.team li b{display:block;font-family:var(--display);font-size:20px;letter-spacing:-.01em}
+.team li span{color:var(--mute);font-size:16px}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(14px,2.4vw,24px);align-items:center;max-width:560px;margin-inline:auto;width:100%}
+.phone{width:100%;max-width:290px;margin-inline:auto;border-radius:38px;padding:10px;background:#05080c;border:1px solid #223045;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 6px #0b121b}
+.pscreen{border-radius:30px;background:var(--bg);padding:18px 12px 12px;height:500px;overflow:hidden}
+.ph-title{font:700 22px/1 var(--display)}
+.ph-sub{margin-top:6px;font-size:13px;color:#ffa0a0;min-height:19px;transition:color .3s}
+.ph-sort{display:flex;gap:6px;margin:12px 0}
+.ph-sort span{flex:1;text-align:center;font-size:12px;font-weight:600;padding:7px 0;border-radius:14px;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.ph-sort span:first-child{background:var(--signal);border-color:var(--signal);color:#1a0c02}
+.pcard{border-radius:16px;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.07);padding:12px;margin-bottom:10px;transition:opacity .5s,max-height .6s,margin .6s,padding .6s,border-color .4s,background .4s;max-height:220px;overflow:hidden}
+.pcard .r1{display:flex;gap:10px;align-items:center}
+.pcard .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(239,68,68,.2);color:var(--call);flex:none;transition:background .4s,color .4s}
+.pcard .ic svg{width:18px;height:18px}
+.pcard .nm{font:700 15px/1.2 var(--display)}
+.pcard .st{font-size:12px;color:#ffb4b4}
+.pcard .ds{font-size:12px;color:var(--mute);margin-top:2px}
+.pchip{display:inline-block;margin-top:9px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px;background:#b91c1c;color:#fff;transition:background .4s,color .4s}
+.pbtns{display:flex;gap:6px;margin-top:9px}
+.pbtns span{flex:1;text-align:center;font-size:12px;font-weight:700;padding:9px 0;border-radius:11px;border:1px solid var(--line);background:var(--panel2)}
+.pbtns span.pr{background:var(--signal);border-color:var(--signal);color:#1a0c02}
+.pcard.way{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.07)}
+.pcard.way .ic{background:rgba(245,158,11,.2);color:var(--way)}
+.pcard.way .st{color:#f7cf86}
+.pcard.way .pchip{background:rgba(245,158,11,.18);color:var(--way)}
+.pcard.done{border-color:rgba(20,184,166,.45);background:rgba(20,184,166,.07)}
+.pcard.done .ic{background:rgba(20,184,166,.2);color:var(--ok)}
+.pcard.done .st{color:#8fe3d8}
+.pcard.done .pchip{background:rgba(20,184,166,.18);color:var(--ok)}
+.pcard.gone{opacity:0;max-height:0;margin-bottom:0;padding-top:0;padding-bottom:0;border-width:0}
+.pfold{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;font-size:12px;color:var(--mute);opacity:0;max-height:0;overflow:hidden;transition:opacity .5s,max-height .5s}
+.pfold b{color:var(--ok);letter-spacing:.06em;font-size:11px}
+.pfold.show{opacity:1;max-height:40px}
+.mapcard{width:100%;border-radius:24px;border:1px solid var(--line);overflow:hidden;background:#0b121a;align-self:center}
+.mapcard svg{display:block;width:100%;height:auto}
+.mapcard figcaption{padding:12px 16px 14px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.pin-pulse{transform-box:fill-box;transform-origin:center;animation:pp 1.6s ease-out infinite}
+@keyframes pp{0%{transform:scale(.4);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+@media (max-width:860px){.team .grid{grid-template-columns:1fr}.duo{max-width:520px}}
+@media (max-width:520px){.duo{grid-template-columns:1fr;max-width:300px}}
+</style>
+<section class="team" id="ekip" aria-labelledby="h-team">
+  <div class="wrap">
+    <div class="grid">
+      <div class="txt">
+        <h2 id="h-team" class="sec-h">Kurtarma ekibi aynı yere iki kez gitmez</h2>
+        <p>Destek sekmesi yakındaki yardım çağrılarını önem ve yakınlık sırasına dizer. Yardıma giden "Yoldayım", ulaşan "Ulaştım" der. Bu işaret ağda yayılır ve çevredeki herkes görür.</p>
+        <ul>
+          <li><div><b>Henüz kimse üstlenmedi</b><span>Önce bu çağrılar gelir. Enkaz altı ve yaralı gibi ağır durumlar öne alınır.</span></div></li>
+          <li><div><b>Yolda</b><span>Biri yola çıktığında çağrı turuncuya döner. Çağrıyı yapan da kaç kişinin geldiğini görür.</span></div></li>
+          <li><div><b>Ulaşıldı</b><span>Çağrı katlı bir listeye iner, silinmez. Kişi yayın yapmaya devam ederse yeniden açık sayılır.</span></div></li>
+        </ul>
+      </div>
+      <div class="duo">
+        <div class="phone" aria-label="Destek ekranı örneği">
+          <div class="pscreen">
+            <div class="ph-title">Destek</div>
+            <div class="ph-sub" id="phSub">3 kişi yardım istiyor · 1 yolda</div>
+            <div class="ph-sort" aria-hidden="true"><span>Öncelik</span><span>Yakın</span><span>Yeni</span></div>
+            <div class="pcard" id="pc1">
+              <div class="r1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6M5 18h14M12 3v2M4.5 7l1.4 1.4M19.5 7l-1.4 1.4"/></svg></div>
+                <div><div class="nm">Ayşe</div><div class="st">Enkaz altındayım</div><div class="ds">38 m güneybatı · az önce</div></div></div>
+              <span class="pchip" id="chip1">Henüz kimse üstlenmedi</span>
+              <div class="pbtns" id="btn1"><span class="pr">Yoldayım</span><span>Ulaştım</span></div>
+            </div>
+            <div class="pcard">
+              <div class="r1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6M5 18h14M12 3v2M4.5 7l1.4 1.4M19.5 7l-1.4 1.4"/></svg></div>
+                <div><div class="nm">Mehmet</div><div class="st">Yaralıyım</div><div class="ds">120 m kuzey · 4 dk önce</div></div></div>
+              <span class="pchip">Henüz kimse üstlenmedi</span>
+            </div>
+            <div class="pcard way">
+              <div class="r1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6M5 18h14M12 3v2M4.5 7l1.4 1.4M19.5 7l-1.4 1.4"/></svg></div>
+                <div><div class="nm">Zeynep</div><div class="st">Mahsur kaldım</div><div class="ds">310 m doğu · 9 dk önce</div></div></div>
+              <span class="pchip">Yolda · Veli</span>
+            </div>
+            <div class="pfold" id="fold"><b>ULAŞILANLAR</b><span>1 çağrı</span></div>
+          </div>
+        </div>
+        <figure class="mapcard" style="margin:0">
+          <svg viewBox="0 0 300 330" role="img" aria-label="Harita örneği: kırmızı, turuncu ve yeşil işaretler ve üç çağrıyı toplayan sayılı bir baloncuk">
+            <rect width="300" height="330" fill="#0b121a"/>
+            <g stroke="#162231" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 90 L310 60"/><path d="M-10 210 L310 250"/><path d="M80 -10 L110 340"/><path d="M220 -10 L190 340"/><path d="M-10 150 L310 160" stroke-width="5"/></g>
+            <g stroke="#101a26" stroke-width="3" fill="none"><path d="M-10 30 L310 20"/><path d="M-10 290 L310 300"/><path d="M30 -10 L40 340"/><path d="M270 -10 L262 340"/></g>
+            <g transform="translate(70 215)"><circle class="pin-pulse" r="14" fill="#ef4444"/><circle r="11" fill="#ef4444" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="14" fill="#fff">!</text></g>
+            <g transform="translate(228 120)"><circle r="11" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="14" fill="#fff">→</text></g>
+            <g transform="translate(240 250)"><circle r="11" fill="#14b8a6" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="14" fill="#fff">✓</text></g>
+            <g transform="translate(140 110)"><circle class="pin-pulse" r="20" fill="#ef4444"/><circle r="22" fill="#ef4444" stroke="#fff" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="22" fill="#fff">3</text>
+              <rect x="-30" y="28" width="60" height="20" rx="10" fill="#0b1016" opacity=".94"/><text y="42" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="12" fill="#ffd0d0">çağrı</text></g>
+          </svg>
+          <figcaption>Haritada çağrılar durumuna göre renklenir. Yakın çağrılar sayılı baloncukta toplanır.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÖZELLİKLER ============ -->
+<style>
+.feat{padding:clamp(28px,5vh,56px) 0;border-top:1px solid var(--line)}
+.feat .sec-h{font-size:clamp(28px,3.8vw,46px)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:clamp(16px,3vh,28px)}
+.cell{position:relative;border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:var(--panel);overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.cell h3{font-size:21px;margin-top:auto}
+.cell p{margin-top:6px;color:var(--mute);font-size:15px;line-height:1.45;max-width:26em}
+.cell .vis{flex:1;display:flex;align-items:flex-start;margin-bottom:12px;min-height:0}
+.c-chat{grid-column:span 4;background:linear-gradient(135deg,#111a26,#0d141d)}
+.c-radio{grid-column:span 2}
+.c-map,.c-loc,.c-sms{grid-column:span 2}
+.c-easy{grid-column:span 6;flex-direction:row;align-items:center;gap:28px;min-height:0;padding:14px 24px;background:linear-gradient(90deg,#1b1209,#0d141d 60%)}
+.c-easy h3{margin:0}
+.c-easy p{margin:4px 0 0}
+.bub{max-width:78%;padding:7px 12px;border-radius:14px;font-size:14px;line-height:1.3}
+.bub.in{background:#1d2734;border-bottom-left-radius:5px}
+.bub.out{background:#9a4210;border-bottom-right-radius:5px;margin-left:auto}
+.chat{display:flex;flex-direction:column;gap:6px;width:100%;max-width:420px}
+.dots{display:inline-flex;align-self:flex-start;gap:4px;padding:10px 14px;background:#1d2734;border-radius:16px;border-bottom-left-radius:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#8d9bb0;animation:db 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes db{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.wave{display:flex;align-items:center;gap:4px;height:44px}
+.wave i{width:5px;border-radius:3px;background:var(--signal);height:20%;animation:wv 1.1s ease-in-out infinite}
+.wave i:nth-child(odd){animation-duration:.9s}
+.wave i:nth-child(3n){animation-duration:1.3s;background:#ffae6e}
+@keyframes wv{0%,100%{height:16%}50%{height:100%}}
+.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(255,122,31,.12);color:var(--signal)}
+.ico svg{width:24px;height:24px}
+.az{display:flex;align-items:baseline;gap:6px;font-family:var(--display);font-weight:700;color:var(--ink)}
+.az span:nth-child(1){font-size:18px}.az span:nth-child(2){font-size:28px}.az span:nth-child(3){font-size:40px;color:var(--signal)}
+@media (max-width:860px){.c-chat,.c-radio,.c-map,.c-loc,.c-sms{grid-column:span 6}.c-easy{flex-direction:column;align-items:flex-start;gap:12px}}
+@media (min-width:861px) and (max-width:1020px){.c-map,.c-loc,.c-sms{grid-column:span 3}.c-sms{grid-column:span 6}}
+</style>
+<section class="feat" id="ozellikler" aria-labelledby="h-feat">
+  <div class="wrap">
+    <h2 id="h-feat" class="sec-h">Afet anında lazım olan her şey, internetsiz</h2>
+    <div class="bento">
+      <article class="cell c-chat">
+        <div class="vis"><div class="chat" aria-hidden="true">
+          <div class="bub in">Ben iyiyim, siz neredesiniz?</div>
+          <div class="bub out">Parkın girişindeyiz. Konumumu gönderiyorum.</div>
+          <div class="dots"><i></i><i></i><i></i></div>
+        </div></div>
+        <h3>Şifreli sohbet</h3>
+        <p>Mesaj, fotoğraf, dosya ve sesli mesaj internete çıkmadan telefondan telefona gider. Sohbet şifrelidir.</p>
+      </article>
+      <article class="cell c-radio">
+        <div class="vis"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <h3>Telsiz</h3>
+        <p>Bas ve konuş. Ses, bağlı kişilere gider. Göndermeden önce dinlersin.</p>
+      </article>
+      <article class="cell c-map">
+        <div class="vis"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div></div>
+        <h3>Çevrimdışı harita</h3>
+        <p>Harita paketlerini önceden indirirsin. Çağrılar internet olmadan haritada görünür.</p>
+      </article>
+      <article class="cell c-loc">
+        <div class="vis"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div></div>
+        <h3>Canlı konum</h3>
+        <p>Kayıtlı yakınların seni haritada izler. İstediğin an paylaşmayı durdurursun.</p>
+      </article>
+      <article class="cell c-sms">
+        <div class="vis"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div></div>
+        <h3>Yardım SMS'i</h3>
+        <p>Şebeke varsa kayıtlı yakınlarına SMS de gider. İsteğe bağlıdır.</p>
+      </article>
+      <article class="cell c-easy">
+        <div class="az" aria-hidden="true"><span>A</span><span>A</span><span>A</span></div>
+        <div><h3>Basit mod</h3><p>Büyük yazı, az düğme. Yaşlılar ve telaşlı anlar için.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SINIRLAR ============ -->
+<style>
+.know{padding:clamp(28px,5vh,56px) 0;border-top:1px solid var(--line)}
+.know .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,6vw,88px)}
+.know dl{margin:0;display:grid;gap:0}
+.know dl>div{padding:22px 0;border-top:1px solid var(--line)}
+.know dl>div:last-child{border-bottom:1px solid var(--line)}
+.know dt{font:700 21px/1.2 var(--display);letter-spacing:-.01em}
+.know dd{margin:8px 0 0;color:#b9c4d2;max-width:34em}
+.alert112{display:flex;gap:12px;align-items:center;margin-top:26px;padding:14px 18px;border-radius:16px;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.08);color:#ffd0d0;font-weight:500}
+.alert112 b{font:800 22px/1 var(--display);color:#fff}
+@media (max-width:860px){.know .cols{grid-template-columns:1fr}}
+</style>
+<section class="know" aria-labelledby="h-know">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 id="h-know" class="sec-h">Sınırlarını bil</h2>
+        <div class="alert112"><b>112</b><span>Şebeke varsa önce 112'yi ara. YANKI onun yerini tutmaz.</span></div>
+      </div>
+      <dl>
+        <div><dt>Çağrı yakındaki YANKI telefonlarına ulaşır</dt><dd>Menzil telefona ve ortama göre değişir. Çevrende ne kadar çok kişi YANKI kurduysa ağ o kadar güçlü olur. Bu yüzden afetten önce kur ve çevrene öner.</dd></div>
+        <div><dt>Hesap açmazsın</dt><dd>Telefon numarası ya da e-posta vermeden çalışır. Sohbetler şifrelidir.</dd></div>
+        <div><dt>"Yoldayım" işareti bir ipucudur</dt><dd>İşaretler çağrıyı silmez, sadece etiketler. Ulaşıldı denen çağrı, kişi yayın yapmaya devam ederse yeniden açık sayılır.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SSS ============ -->
+<style>
+.faq{padding:clamp(28px,5vh,56px) 0;border-top:1px solid var(--line)}
+.faq .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,6vw,84px);align-items:start}
+.faq .sec-h{font-size:clamp(30px,4vw,52px)}
+.faq .lead{color:#b9c5d5;margin-top:16px;max-width:26em}
+.faq-list{border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 2px;font:700 19px/1.3 var(--display);letter-spacing:-.01em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";color:var(--signal);font:400 26px/1 var(--body);flex:none;transition:transform .2s}
+.faq-list details[open] summary::after{content:"\2212"}
+.faq-list summary:hover{color:#fff}
+.faq-list details p{color:#b9c5d5;font-size:16px;line-height:1.55;padding:0 40px 16px 2px;max-width:42em}
+@media (max-width:860px){.faq .grid{grid-template-columns:1fr}}
+</style>
+<section class="faq" id="sss" aria-labelledby="h-faq">
+  <div class="wrap grid">
+    <div>
+      <h2 id="h-faq" class="sec-h">Sık sorulan sorular</h2>
+      <p class="lead">YANKI'nın nasıl çalıştığı ve hangi koşullarda işe yaradığı.</p>
+    </div>
+    <div class="faq-list">
+      <details open><summary>İnternet gerekli mi?</summary><p>Hayır. Yakındaki telefonlarla bağlanmak için mobil internet gerekmez. Bluetooth ve Wi-Fi açık olmalı, uygulamanın istediği izinler verilmeli. Yardım SMS'i ise telefon şebekesi olunca çalışır.</p></details>
+      <details open><summary>112'ye ya da resmi ekiplere doğrudan ulaşır mı?</summary><p>Hayır. YANKI resmi bir çağrı merkezi değildir. Gönderdiğin çağrı 112'ye kendiliğinden bildirilmez. Şebeke varsa önce 112'yi ara.</p></details>
+      <details><summary>Her telefona yardım çağrısı ulaşır mı?</summary><p>Hayır. Çağrı yakındaki YANKI telefonlarına gider. Menzil telefona ve ortama göre değişir. Sabit bir mesafe ya da ulaşma garantisi yoktur.</p></details>
+      <details><summary>iPhone ile kullanabilir miyim?</summary><p>Şimdilik hayır. YANKI Android 8 ve üstü için hazırlandı.</p></details>
+      <details><summary>Konumum internet olmadan alınabilir mi?</summary><p>Telefon uydulardan konum alabilir. Kapalı yerde ve enkaz altında doğruluk düşebilir, konum hiç alınamayabilir. Harita paketlerini önceden indirmen gerekir.</p></details>
+      <details><summary>Sitedeki yardım düğmesi gerçek çağrı gönderiyor mu?</summary><p>Hayır. Sitedeki düğme ve animasyonlar sadece örnektir. Telefonunun Bluetooth'unu kullanmaz, konumunu istemez ve kimseye bildirim göndermez.</p></details>
+      <details><summary>APK'yı nereden güvenle indirebilirim?</summary><p>Sadece bu sayfadaki GitHub bağlantısından, yani projenin sürümler sayfasından. Başka kaynaktan gelen APK'yı kurma. Kurulumdan sonra "bilinmeyen kaynaklardan yükleme" iznini tekrar kapatabilirsin.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ İNDİR ============ -->
+<style>
+.get{padding:clamp(28px,5vh,56px) 0;border-top:1px solid var(--line);background:radial-gradient(80% 120% at 50% 120%,rgba(255,122,31,.16),transparent 60%)}
+.getbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4vw,48px);background:rgba(13,20,29,.7)}
+.getbox img{width:clamp(96px,14vw,160px);height:auto;border-radius:28%;box-shadow:0 20px 60px -20px rgba(255,122,31,.5)}
+.getbox h2{font-size:clamp(32px,4.6vw,54px)}
+.ver{margin-top:10px;color:var(--mute);font-size:15px;min-height:23px}
+.getbox .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.inst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;padding:0;list-style:none;counter-reset:i}
+.inst li{counter-increment:i;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--panel);color:#c0cad8;font-size:16px}
+.inst li::before{content:counter(i);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,122,31,.14);color:var(--signal);font:700 15px/1 var(--display);margin-bottom:10px}
+.inst b{color:var(--ink)}
+.note{margin-top:14px;color:var(--mute);font-size:15px}
+@media (max-width:860px){.getbox{grid-template-columns:1fr}.inst{grid-template-columns:1fr}}
+</style>
+<section class="get" id="indir" aria-labelledby="h-get">
+  <div class="wrap">
+    <div class="getbox">
+      <img src="assets/logo.png" alt="YANKI uygulama simgesi" width="160" height="160">
+      <div>
+        <h2 id="h-get">YANKI'yı telefonuna kur</h2>
+        <p class="ver" id="ver">Son sürüm GitHub'da yayınlanır.</p>
+        <div class="cta">
+          <a class="btn primary" id="apk" href="https://github.com/boragorkemsel/YANKI/releases/latest" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            APK'yı indir
+          </a>
+          <a class="btn" href="https://github.com/boragorkemsel/YANKI" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub'da incele
+          </a>
+          <a class="btn" href="https://github.com/boragorkemsel/YANKI/blob/main/CHANGELOG.md" rel="noopener">Sürüm notları</a>
+        </div>
+      </div>
+    </div>
+    <ol class="inst">
+      <li><b>APK'yı indir.</b> GitHub sayfasındaki en son sürümün dosyasını telefonuna indir.</li>
+      <li><b>Kurulumu onayla.</b> Telefon sorarsa, tarayıcın için "bu kaynaktan yükle" iznini aç.</li>
+      <li><b>Aç ve izin ver.</b> İstenen izinleri onayla. Yakınındakilere de kurmalarını öner.</li>
+    </ol>
+    <p class="note">Bir kez kurduktan sonra güncellemeler uygulamanın içinden gelir. Güncelleme dosyaları imzalı gelir ve kurulmadan önce doğrulanır.</p>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--mute);font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;justify-content:space-between}
+.foot .brand{font-size:18px;color:var(--ink)}
+.foot .brand img{width:28px;height:28px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink);text-decoration:underline}
+.foot p{flex-basis:100%;max-width:44em;font-size:14px}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.png" alt="" width="28" height="28">YANKI</a>
+    <nav aria-label="Bağlantılar">
+      <a href="https://github.com/boragorkemsel/YANKI" rel="noopener">GitHub</a>
+      <a href="https://github.com/boragorkemsel/YANKI/releases" rel="noopener">Sürümler</a>
+      <a href="https://github.com/boragorkemsel/YANKI/blob/main/CHANGELOG.md" rel="noopener">Sürüm notları</a>
+      <a href="#sss">Sık sorulan sorular</a>
+    </nav>
+    <p>YANKI resmi acil çağrı hizmetlerinin yerini tutmaz. Şebeke varsa önce 112'yi ara.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Hero: the echo ===== */
+(() => {
+  const cv = document.getElementById('echo'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HOLD = 1500, SPEED = 0.55; // ms to hold, px per ms for the wave (scaled below)
+  // [angle deg, distance as share of the outer ring]: three clean rings, none close to the button
+  const spots = [[30,.52],[120,.5],[210,.52],[300,.5],
+                 [36,.76],[108,.76],[180,.76],[252,.76],[324,.76],
+                 [8,.96],[68,.96],[128,.96],[188,.96],[248,.96],[308,.96]];
+  const HELPER = 5;
+  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, maxR = 0, rb = 50, nodes = [], speed = .3;
+  let phase = reduce ? 'ping' : 'idle', t0 = performance.now(), holdStart = 0, pingStart = reduce ? performance.now() - 5200 : 0, manual = false, visible = true, holdP = 0;
+
+  function layout() {
+    const r = cv.getBoundingClientRect();
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W / 2; cy = H / 2; maxR = Math.min(W, H) / 2 - 30; rb = Math.max(40, Math.min(66, W * .11));
+    speed = maxR / 1900;
+    nodes = spots.map((s, i) => {
+      const a = s[0] * Math.PI / 180, d = s[1] * maxR;
+      return { i, x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, d, parent: -1 };
+    });
+    nodes.forEach(n => {
+      let best = Math.hypot(n.x - cx, n.y - cy), bp = -1;
+      nodes.forEach(o => { if (o.d < n.d - 8) { const k = Math.hypot(n.x - o.x, n.y - o.y); if (k < best) { best = k; bp = o.i; } } });
+      n.parent = bp;
+    });
+  }
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+  function phoneAt(x, y, lit, scale) {
+    const w = 15 * scale, h = 25 * scale;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 4 * scale);
+    ctx.fillStyle = lit > 0 ? `rgba(255,122,31,${.10 + .16 * lit})` : '#0d141d'; ctx.fill();
+    ctx.lineWidth = 1.6; ctx.strokeStyle = lit > 0 ? `rgba(255,122,31,${.35 + .65 * lit})` : '#243246'; ctx.stroke();
+    ctx.fillStyle = lit > 0 ? `rgba(255,170,100,${.4 + .5 * lit})` : '#1a2536';
+    ctx.fillRect(x - w * .28, y - h * .24, w * .56, 2); ctx.fillRect(x - w * .28, y - h * .08, w * .38, 2);
+  }
+
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    const e = phase === 'ping' ? now - pingStart : -1;
+    // guide rings
+    ctx.save(); ctx.setLineDash([2, 7]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.09)';
+    [.5, .76, .96].forEach(k => { ctx.beginPath(); ctx.arc(cx, cy, maxR * k, 0, 7); ctx.stroke(); });
+    ctx.restore();
+    // echo rings
+    if (e >= 0) {
+      for (let k = 0; k < 3; k++) {
+        const R = (e - k * 300) * speed * 1.25; if (R <= 0 || R > maxR * 1.12) continue;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7);
+        ctx.lineWidth = 2.4 - k * .6; ctx.strokeStyle = `rgba(255,122,31,${(1 - R / (maxR * 1.12)) * .55})`; ctx.stroke();
+      }
+    }
+    // relay lines + nodes
+    const lit = nodes.map(n => e < 0 ? 0 : clamp((e - n.d / (speed * 1.25)) / 260));
+    const fade = (phase === 'ping' && e > 6200) ? clamp(1 - (e - 6200) / 500) : 1;
+    nodes.forEach((n, i) => {
+      const l = lit[i] * fade; if (l <= 0) return;
+      const px = n.parent < 0 ? cx : nodes[n.parent].x, py = n.parent < 0 ? cy : nodes[n.parent].y;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + (n.x - px) * lit[i], py + (n.y - py) * lit[i]);
+      ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(255,122,31,${.5 * l})`; ctx.stroke();
+    });
+    nodes.forEach((n, i) => {
+      const l = lit[i] * fade;
+      phoneAt(n.x, n.y, l, i === HELPER ? 1.25 : 1);
+      if (e >= 0 && lit[i] > 0) { // one small ring when the call arrives
+        const u = clamp((e - n.d / (speed * 1.25) - 120) / 800);
+        if (u > 0 && u < 1) { ctx.beginPath(); ctx.arc(n.x, n.y, 10 + 26 * u, 0, 7); ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(255,122,31,${.5 * (1 - u) * fade})`; ctx.stroke(); }
+      }
+    });
+    // helper says "on my way"
+    const hn = nodes[HELPER], hAt = e < 0 ? 1e9 : hn.d / (speed * 1.25) + 900, hu = e < 0 ? 0 : clamp((e - hAt) / 400) * fade;
+    if (hu > 0) {
+      const label = 'Yoldayım', fw = 78, fh = 24, bx = hn.x - fw / 2, by = hn.y > cy ? hn.y + 24 + 6 * (1 - hu) : hn.y - 48 - 6 * (1 - hu);
+      ctx.globalAlpha = hu; ctx.beginPath(); ctx.roundRect(bx, by, fw, fh, 12); ctx.fillStyle = '#2a1f08'; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = '#f59e0b'; ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.font = '600 13px "Instrument Sans",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, hn.x, by + fh / 2 + 1);
+      ctx.beginPath(); ctx.arc(hn.x, hn.y, 20, 0, 7); ctx.lineWidth = 1.6; ctx.strokeStyle = '#f59e0b'; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    // the button
+    const fired = e >= 0, press = phase === 'hold' ? holdP : fired ? 1 : 0;
+    const way = fired && e > hAt + 300 && fade === 1;
+    const rr = rb * (phase === 'hold' ? .95 : 1);
+    ctx.beginPath(); ctx.arc(cx, cy, rr + 12, 0, 7); ctx.fillStyle = fired ? 'rgba(20,184,166,.14)' : 'rgba(239,68,68,.16)'; ctx.fill();
+    const g = ctx.createRadialGradient(cx - rr * .3, cy - rr * .35, rr * .1, cx, cy, rr);
+    if (fired) { g.addColorStop(0, '#2fd4c0'); g.addColorStop(1, '#0e8f82'); } else { g.addColorStop(0, '#ff5a5a'); g.addColorStop(1, '#c81e1e'); }
+    ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); ctx.arc(cx, cy, rr - 8, 0, 7); ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, rr - 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * press); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const word = fired ? (way ? '1 KİŞİ' : 'İLETİLDİ') : 'YARDIM';
+    ctx.font = `800 ${Math.round(rr * .27)}px "Bricolage Grotesque","Segoe UI",sans-serif`;
+    ctx.fillText(word, cx, cy + (fired && !way ? 0 : -4));
+    if (!fired || way) { ctx.font = `500 ${Math.round(rr * .19)}px "Instrument Sans","Segoe UI",sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.fillText(way ? 'yolda' : 'basılı tut', cx, cy + rr * .27); }
+    ctx.lineCap = 'butt';
+  }
+
+  function step(now) {
+    if (phase === 'idle' && !manual && now - t0 > 1300) { phase = 'hold'; holdStart = now; }
+    if (phase === 'hold') {
+      holdP = clamp((now - holdStart) / HOLD);
+      if (holdP >= 1) { phase = 'ping'; pingStart = now; if (manual) hint.textContent = 'Çağrı yayıldı. Bu bir örnek, kimseye gitmedi.'; manual = false; holdP = 1; }
+    }
+    if (phase === 'ping' && now - pingStart > 6800) { phase = 'idle'; t0 = now + 1500; holdP = 0; hint.textContent = 'Kırmızı düğmeye basılı tut. Dene.'; }
+    draw(now);
+    if (!reduce && visible) requestAnimationFrame(step);
+  }
+
+  // press and hold on the button
+  function inBtn(ev) { const r = cv.getBoundingClientRect(); return Math.hypot(ev.clientX - r.left - cx, ev.clientY - r.top - cy) < rb + 18; }
+  const hint = document.getElementById('echoHint');
+  cv.addEventListener('pointermove', ev => { cv.style.cursor = inBtn(ev) ? 'pointer' : 'default'; });
+  cv.addEventListener('pointerdown', ev => {
+    if (reduce || !inBtn(ev)) return;
+    ev.preventDefault();
+    manual = true; phase = 'hold'; holdStart = performance.now(); holdP = 0; // pressing always starts over
+    try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+    hint.textContent = 'Basılı tutmaya devam et…';
+  });
+  const release = () => {
+    if (manual && phase === 'hold') {
+      phase = 'idle'; manual = false; holdP = 0; t0 = performance.now() + 3500; // no auto demo while they try
+      hint.textContent = 'Biraz daha basılı tut.';
+    }
+  };
+  cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
+
+  new ResizeObserver(() => { layout(); if (reduce) draw(performance.now()); }).observe(cv);
+  new IntersectionObserver(en => { const v = en[0].isIntersecting; if (v && !visible) { visible = true; requestAnimationFrame(step); } visible = v; }).observe(cv);
+  layout();
+  if (reduce) draw(performance.now()); else requestAnimationFrame(step);
+})();
+
+/* ===== Story scene ===== */
+(() => {
+  const stage = document.getElementById('stage'), steps = [...document.querySelectorAll('.step')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P = [[92,330],[196,205],[306,315],[416,195],[516,305],[574,165]];
+  const ph = P.map((_, i) => document.getElementById('p' + i)), pkt = document.getElementById('pkt'), pktb = document.getElementById('pktb');
+  const chipWay = document.getElementById('chipWay'), chipMe = document.getElementById('chipMe');
+  const lks = [...document.querySelectorAll('#links .lk')], lts = [...document.querySelectorAll('.lt')];
+  const cnt = document.getElementById('cntT'), disc = document.getElementById('disc');
+  let run = 0, timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const linksOff = () => { lks.forEach(l => l.classList.remove('on')); lts.forEach(l => l.classList.remove('on')); };
+  const linksOn = () => { lks.forEach(l => l.classList.add('on')); lts.forEach(l => l.classList.add('on')); };
+  function ring(i) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', P[i][0]); c.setAttribute('cy', P[i][1]); c.setAttribute('r', 16);
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#ff9a4d'); c.setAttribute('stroke-width', 2.5);
+    c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center'; disc.appendChild(c);
+    const an = c.animate([{ transform: 'scale(1)', opacity: .9 }, { transform: 'scale(4.2)', opacity: 0 }], { duration: 1000, easing: 'ease-out' });
+    an.onfinish = () => c.remove();
+  }
+  function clear() { timers.forEach(clearTimeout); timers = []; run++; disc.innerHTML = ''; pkt.style.opacity = 0; pktb.style.opacity = 0; ph.forEach((p, i) => { p.classList.remove('amber'); if (i) p.classList.remove('on'); }); chipWay.classList.remove('show'); chipMe.classList.remove('show'); }
+  function move(el, a, b, ms, done) {
+    el.style.opacity = 1;
+    el.animate([{ transform: `translate(${a[0]}px,${a[1]}px)` }, { transform: `translate(${b[0]}px,${b[1]}px)` }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' });
+    later(done, ms);
+  }
+  function play2() {
+    clear(); linksOff(); const id = run;
+    ph[0].classList.add('on'); cnt.textContent = 'Telefonlar aranıyor…'; later(() => ring(0), 200);
+    for (let k = 1; k < P.length; k++) later(() => {
+      lks[k - 1].classList.add('on'); lts[k - 1].classList.add('on'); ph[k].classList.add('on'); ring(k);
+      cnt.textContent = (k + 1) + ' telefon bağlı';
+    }, 900 + k * 650);
+    later(() => { if (id === run) play2(); }, 900 + 5 * 650 + 3800);
+  }
+  function play3() {
+    clear(); linksOn(); const id = run;
+    ph[0].classList.add('on');
+    let i = 0;
+    const hop = () => {
+      if (id !== run) return;
+      if (i >= P.length - 1) { ph[5].classList.add('on'); pkt.style.opacity = 0; later(() => { chipWay.classList.add('show'); ph[5].classList.add('amber'); back(P.length - 1); }, 350); return; }
+      move(pkt, P[i], P[i + 1], 620, () => { ph[i + 1].classList.add('on'); i++; hop(); });
+    };
+    const back = j => {
+      if (id !== run) return;
+      if (j <= 0) { pktb.style.opacity = 0; chipMe.classList.add('show'); later(() => { if (id === run) play3(); }, 5200); return; }
+      move(pktb, P[j], P[j - 1], 420, () => back(j - 1));
+    };
+    later(hop, 500);
+  }
+  function setStep(n) {
+    if (stage.dataset.step === String(n)) return;
+    stage.dataset.step = n;
+    steps.forEach(s => s.classList.toggle('on', s.dataset.step === String(n)));
+    clear();
+    if (n === 1) { linksOff(); ph[0].classList.add('on'); }
+    if (n === 2) play2();
+    if (n === 3) play3();
+  }
+  ph[0].classList.add('on');
+  if (reduce) { stage.dataset.step = '3'; ph.forEach(p => p.classList.add('on')); linksOn(); chipWay.classList.add('show'); chipMe.classList.add('show'); steps.forEach(s => s.classList.add('on')); return; }
+  let tk = 0;
+  function pick() {
+    const sr = stage.getBoundingClientRect();
+    const mid = matchMedia('(min-width:861px)').matches ? sr.top + sr.height / 2 : sr.bottom + (innerHeight - sr.bottom) / 2;
+    let best = 1, bd = 1e9;
+    steps.forEach(st => { const r = st.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = +st.dataset.step; } });
+    setStep(best);
+  }
+  addEventListener('scroll', () => { if (!tk) { tk = 1; requestAnimationFrame(() => { tk = 0; pick(); }); } }, { passive: true });
+  addEventListener('resize', pick);
+  pick();
+})();
+
+/* ===== Destek phone loop ===== */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pc = document.getElementById('pc1'), chip = document.getElementById('chip1'), btn = document.getElementById('btn1'), sub = document.getElementById('phSub'), fold = document.getElementById('fold');
+  const S = [
+    () => { pc.className = 'pcard'; chip.textContent = 'Henüz kimse üstlenmedi'; btn.innerHTML = '<span class="pr">Yoldayım</span><span>Ulaştım</span>'; btn.style.display = ''; sub.textContent = '3 kişi yardım istiyor · 1 yolda'; fold.classList.remove('show'); },
+    () => { pc.className = 'pcard way'; chip.textContent = 'Yolda · Ali'; btn.innerHTML = '<span>Vazgeç</span><span class="pr">Ulaştım</span>'; sub.textContent = '3 kişi yardım istiyor · 2 yolda'; },
+    () => { pc.className = 'pcard done'; chip.textContent = 'Ulaşıldı · Ali · az önce'; btn.style.display = 'none'; sub.textContent = '3 kişi yardım istiyor · 1 yolda · 1 ulaşıldı'; },
+    () => { pc.className = 'pcard done gone'; fold.classList.add('show'); sub.textContent = '2 kişi yardım istiyor · 1 yolda · 1 ulaşıldı'; }
+  ];
+  if (reduce) { S[0](); return; }
+  let i = 0; S[0]();
+  const durations = [2200, 2400, 1700, 2800];
+  const tick = () => { i = (i + 1) % S.length; S[i](); setTimeout(tick, durations[i]); };
+  setTimeout(tick, durations[0]);
+})();
+
+/* ===== Latest release (works when the site is served from GitHub Pages) ===== */
+(() => {
+  const ver = document.getElementById('ver'), apk = document.getElementById('apk');
+  try {
+    fetch('https://api.github.com/repos/boragorkemsel/YANKI/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(j => {
+        const a = (j.assets || []).find(x => /\.apk$/i.test(x.name));
+        const day = j.published_at ? new Date(j.published_at).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+        ver.textContent = 'Son sürüm ' + (j.tag_name || '') + (day ? ' · ' + day : '') + (a ? ' · ' + (a.size / 1048576).toFixed(1).replace('.', ',') + ' MB' : '');
+        if (a && a.browser_download_url) apk.href = a.browser_download_url;
+      }).catch(() => {});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
