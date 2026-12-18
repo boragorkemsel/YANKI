@@ -2,6 +2,15 @@
 
 Her sürümde neyin değiştiği burada kısaca yazar. Kurulum dosyası için [Releases](https://github.com/boragorkemsel/YANKI/releases) bölümüne bak.
 
+## v0.9.39
+
+- Kayıp ilanı verirken fotoğrafı döndürebiliyorsun. Fotoğraf yan ya da ters çıkarsa döndürme düğmesine basman yeter, küçük önizleme hemen dönüyor
+- Telefonla çekilmiş fotoğraflar artık doğru yönde açılıyor
+- Kayıp ilanındaki fotoğrafa dokununca tam ekran açılıyor, iki parmakla büyütüp sürükleyebiliyorsun
+- İlana basınca açılan ekran daha ayrıntılı: büyük fotoğraf, görünüşü, son görüldüğü yer, haber verilecek kişi, konum ve sana uzaklığı, ilanın ne zaman kalkacağı. İlandaki numara varsa "Ara" düğmesi çıkıyor
+- Yardım düğmesine basılı tutarken dönen beyaz halka artık takılmadan, akıcı dönüyor
+- Ayarlardaki "YANKI hakkında" bölümü baştan yazıldı: uygulama ne işe yarar, nasıl çalışır, neyi paylaşır, sınırları neler. Oradan yeni sürüm de denetlenebiliyor
+
 ## v0.9.37
 
 - Destek ekranı kurtarma ekibi için yenilendi: çağrılar önem sırasına göre listeleniyor, "Öncelik / Yakın / Yeni" ile sıralamayı değiştirebilirsin
