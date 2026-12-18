@@ -2,6 +2,12 @@
 
 Her sürümde neyin değiştiği burada kısaca yazar. Kurulum dosyası için [Releases](https://github.com/boragorkemsel/YANKI/releases) bölümüne bak.
 
+## v0.9.40
+
+- Kayıp ilanındaki fotoğraf artık büyütünce bozulmuyor. İlanla birlikte fotoğrafın büyük hali de yakınlarına gidiyor, tam ekranda net görünüyor. Büyük hali henüz gelmediyse ya da eski sürümden geldiyse ekranda küçük önizleme olduğu yazıyor
+- Uygulamayı açtığım an yeni sürüm bildirimi artık hep çıkıyor. İnternet o an yoksa birkaç kez yeniden deniyor, bulduğu güncellemeyi "Sonra" deyip geçsen bile bir sonraki açılışta tekrar gösteriyor
+- Önceki sürümdeki yenilikler (fotoğraf döndürme, ilan detay ekranı, akıcı yardım halkası, YANKI hakkında) bu sürümde de duruyor
+
 ## v0.9.39
 
 - Kayıp ilanı verirken fotoğrafı döndürebiliyorsun. Fotoğraf yan ya da ters çıkarsa döndürme düğmesine basman yeter, küçük önizleme hemen dönüyor
