@@ -15,16 +15,17 @@
   <link rel="alternate" hreflang="tr" href="./">
   <link rel="alternate" hreflang="en" href="en/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&(!location.hash||location.hash==='#basla'))document.documentElement.classList.add('intro')</script>
   <link rel="preload" as="image" href="assets/gece.webp" fetchpriority="high">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/scenes.css">
-  <link rel="stylesheet" href="css/extra.css">
-  <script src="js/site.js" defer></script>
-  <script src="js/network.js" defer></script>
-  <script src="js/district.js" defer></script>
-  <script src="js/city.js" defer></script>
+  <link rel="preload" as="image" href="assets/karanlik.webp">
+  <link rel="stylesheet" href="css/fonts.css?v=1228">
+  <link rel="stylesheet" href="css/main.css?v=1228">
+  <link rel="stylesheet" href="css/scenes.css?v=1228">
+  <link rel="stylesheet" href="css/extra.css?v=1228">
+  <script src="js/site.js?v=1228" defer></script>
+  <script src="js/network.js?v=1228" defer></script>
+  <script src="js/district.js?v=1228" defer></script>
+  <script src="js/city.js?v=1228" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -92,7 +93,9 @@
 <main id="icerik">
  <section class="hero" id="basla" aria-labelledby="headline">
   <div class="panorama" aria-hidden="true">
-   <img src="assets/gece.webp" alt="" width="1672" height="941" fetchpriority="high">
+   <img class="unlit" src="assets/karanlik.webp" alt="" width="1672" height="941">
+   <img class="lit" src="assets/gece.webp" alt="" width="1672" height="941" fetchpriority="high">
+   <canvas id="power"></canvas>
    <canvas id="mesh"></canvas>
   </div>
   <div class="wrap hero-layout">
@@ -121,42 +124,34 @@
  </div>
  <section class="how section wrap" id="nasil" aria-labelledby="how-title">
   <div class="section-head reveal">
-   <div><div class="label"><svg class="icon mesh" aria-hidden="true"><use href="#i-mesh"/></svg> Nasıl çalışır?</div><h2 id="how-title">Bir çağrının <em>yolculuğu.</em></h2></div>
-   <p>Bir mahalledeki telefonların nasıl bir ağ kurduğunu görmek için kaydır veya simülasyonu kendin dene.</p>
+   <h2 id="how-title">Bir çağrının yolculuğu</h2>
+   <p>Şebeke kesildi. Bluetooth ve Wi-Fi açıksa yakındaki telefonlar çağrını taşır.</p>
   </div>
   <div class="story">
-   <div class="sticky">
-    <div class="scene">
-     <div class="scene-top">
-      <span class="status"><svg class="icon signal" aria-hidden="true"><use href="#i-signal"/></svg> <span id="stateText">Şebeke yok</span></span>
-      <button id="replay" aria-label="Simülasyonu baştan oynat" title="Baştan oynat"><svg class="icon refresh" aria-hidden="true"><use href="#i-refresh"/></svg></button>
-     </div>
-     <canvas id="city" width="900" height="640" role="img" aria-label="Örnek mahallede bir çağrı beş ara telefon üzerinden bir yardımcıya ulaşıyor. Yanıt aynı telefonlar üzerinden geri dönüyor."></canvas>
-     <div class="sim-bottom">
-      <button class="hold" id="hold" type="button" aria-label="Simülasyonu denemek için 1,3 saniye basılı tut" aria-describedby="simulation-warning">
-       <svg viewBox="0 0 64 64" aria-hidden="true"><circle pathLength="100" r="30" cx="32" cy="32"/></svg><svg class="icon sos" aria-hidden="true"><use href="#i-sos"/></svg>
-      </button>
-      <div><b id="tryText" role="status">1,3 sn basılı tut ve dene</b><small id="simulation-warning">Deneme gerçek çağrı göndermez.</small></div>
-      <button id="auto" aria-label="Simülasyonu oynat" title="Oynat"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
-     </div>
+   <div class="scene">
+    <div class="scene-top">
+     <span class="status"><svg class="icon signal" aria-hidden="true"><use href="#i-signal"/></svg> <span id="stateText">Şebeke yok</span></span>
     </div>
-    <div class="scene-nav"><button id="prev" aria-label="Önceki adım"><svg class="icon left" aria-hidden="true"><use href="#i-left"/></svg></button><div id="progress"></div><button id="next" aria-label="Sonraki adım"><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+    <canvas id="city" width="900" height="640" role="img" aria-label="Örnek mahallede bir çağrı beş ara telefon üzerinden bir yardımcıya ulaşıyor. Yanıt aynı telefonlar üzerinden geri dönüyor."></canvas>
+    <div class="sim-bottom">
+     <button class="hold" id="hold" type="button" aria-label="Simülasyonu denemek için 1,3 saniye basılı tut" aria-describedby="simulation-warning">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle pathLength="100" r="30" cx="32" cy="32"/></svg><svg class="icon sos" aria-hidden="true"><use href="#i-sos"/></svg>
+     </button>
+     <div><b id="tryText" role="status">1,3 sn basılı tut ve dene</b><small id="simulation-warning">Deneme gerçek çağrı göndermez.</small></div>
+     <button id="auto" type="button" aria-label="Simülasyonu oynat" title="Oynat"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon refresh" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+    </div>
    </div>
-   <div class="steps"><article class="step" id="adim-1"><span class="step-num">01 / 05</span><h3>Şebeke kesildiğinde</h3><p>Baz istasyonuna erişemediğini düşün. Bluetooth ve Wi-Fi açıkken yakınındaki YANKI kullanıcılarıyla iletişim kurabilirsin.</p></article>
-<article class="step" id="adim-2"><span class="step-num">02 / 05</span><h3>Yardım çağrısı oluştur</h3><p>Uygulamada yardım düğmesini 1,3 saniye basılı tut. Durumunu seç ve gönder. 20 saniye dokunmazsan çağrı kendiliğinden gider.</p></article>
-<article class="step" id="adim-3"><span class="step-num">03 / 05</span><h3>Telefonlar birbirini bulur</h3><p>Yakındaki YANKI telefonları Bluetooth ve Wi-Fi ile birbirine bağlanır. Her telefon ağın bir parçası olur.</p></article>
-<article class="step" id="adim-4"><span class="step-num">04 / 05</span><h3>Çağrı mahalleye yayılır</h3><p>Çağrın ve varsa konumun, bağlı telefonlar üzerinden altı atlamaya kadar ilerleyebilir.</p></article>
-<article class="step" id="adim-5"><span class="step-num">05 / 05</span><h3>Yanıt sana döner</h3><p>Birisi “Yoldayım” dediğinde yanıtı aynı ağ üzerinden geri gelebilir. Ekranda kaç kişinin yola çıktığını görürsün.</p></article></div>
+   <ol class="steps">
+    <li class="step"><h3><button type="button">Yardım çağır</button></h3><p>Yardım düğmesini 1,3 saniye basılı tut, durumunu seç ve gönder. 20 saniye dokunmazsan çağrı kendiliğinden gider.</p></li>
+    <li class="step"><h3><button type="button">Çağrı telefondan telefona yayılır</button></h3><p>Yakındaki YANKI telefonları birbirine bağlanır. Çağrın ve varsa konumun altı atlamaya kadar ilerleyebilir.</p></li>
+    <li class="step"><h3><button type="button">Yanıt sana döner</button></h3><p>Biri “Yoldayım” dediğinde yanıtı aynı yoldan geri gelebilir. Ekranda kaç kişinin yola çıktığını görürsün.</p></li>
+   </ol>
   </div>
-  <a href="assets/yanki-tanitim.mp4" class="film-banner reveal" data-video id="video">
-   <span class="movie-icon"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></span><div><small>Tanıtım filmi · 01:04</small><h3>Bir dakikada YANKI</h3></div><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg>
-  </a>
  </section>
  <section id="ozellikler" class="features section">
   <div class="wrap feature-grid">
    <div class="feature-copy">
-    <div class="label"><svg class="icon layers" aria-hidden="true"><use href="#i-layers"/></svg> Özellikler</div>
-    <h2>Bağlantı kopsa da<br><em>iletişim sürsün.</em></h2>
+    <h2>Bağlantı kopsa da<br>iletişim sürsün</h2>
 <div class="groups" role="group" aria-label="Özellik grupları"><button type="button" aria-pressed="true">Haberleş</button><button type="button" aria-pressed="false">Bul</button><button type="button" aria-pressed="false">Hazırlan</button></div>
     <div id="feature-list"><div class="feature-group" data-group="0"><div class="feature"><h3><button aria-expanded="true" aria-controls="f0" data-f="0"><svg class="icon chat" aria-hidden="true"><use href="#i-chat"/></svg>Şifreli sohbet<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f0" >Mesaj, fotoğraf ve ses kaydını internet olmadan yakındaki kişilerle paylaş. Aradaki telefonlar okuyamaz.</p></div>
 <div class="feature"><h3><button aria-expanded="false" aria-controls="f1" data-f="1"><svg class="icon mic" aria-hidden="true"><use href="#i-mic"/></svg>Telsiz<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f1" hidden>Basılı tutarak konuş. Ses kaydını göndermeden önce dinle ve bağlı kişilere ilet.</p></div>
@@ -219,32 +214,41 @@
    </div>
   </div>
  </section>
- <section class="section team wrap" id="ekip">
-  <div class="section-head reveal">
-   <div><div class="label"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> Kurtarma ekibi</div><h2>Kim nerede,<br><em>kim yolda?</em></h2></div>
-   <p>Destek ekranında çağrıları önceliğe ve yakınlığa göre gör. Bir çağrıyı seçip durumunu değiştirdiğinde haritadaki işaret de güncellenir.</p>
+ <section class="team" id="ekip" aria-labelledby="team-title">
+  <div class="map-pane" id="supportMap">
+   <div class="map-stage">
+    <div class="pins"></div>
+    <span class="here">Sen</span>
+   </div>
+   <div class="legend"><span>Bekliyor</span><span>Yolda</span><span>Ulaşıldı</span></div>
   </div>
-  <div class="support">
+  <div class="wrap team-over">
+   <h2 id="team-title">Kim nerede, kim yolda?</h2>
+   <p class="team-lead">Çağrıları önceliğe ve yakınlığa göre gör. Bir çağrıyı seçip durumunu değiştir, haritadaki işaret de değişir. Kişiler ve harita örnektir.</p>
    <div class="panel">
     <div class="panel-title"><h3>Yakındaki çağrılar</h3><button type="button" id="reset" aria-label="Örnek çağrıları sıfırla" title="Sıfırla"><svg class="icon refresh" aria-hidden="true"><use href="#i-refresh"/></svg></button></div>
     <div class="sort" role="group" aria-label="Çağrıları sırala"><button aria-pressed="true">Öncelik</button><button aria-pressed="false">Yakınlık</button><button aria-pressed="false">En yeni</button></div>
     <div id="call-list"></div>
     <div class="action-row"><span id="selected" role="status"></span><button id="change" class="btn primary compact">Yoldayım</button></div>
    </div>
-   <div class="map-pane" id="supportMap">
-    <div class="map-tag"><svg class="icon map" aria-hidden="true"><use href="#i-map"/></svg> Örnek harita</div>
-    <div class="pins"></div>
-    <span class="here">Sen</span>
-    <div class="legend"><span>Bekliyor</span><span>Yolda</span><span>Ulaşıldı</span></div>
-   </div>
+   <p class="support-note">“Yoldayım” ve “Ulaştım” işaretlerini ağdaki herkes görür. Ulaşılan çağrı silinmez, kişi yayına devam ederse yeniden açılır.</p>
   </div>
-  <p class="support-note">“Yoldayım” ve “Ulaştım” işaretleri ağdaki diğer kişilere bilgi verir. Ulaşılan çağrı silinmez. Kişi yayına devam ederse çağrı tekrar açık görünür.</p>
+ </section>
+ <section class="cinema" id="film" aria-labelledby="film-title">
+  <div class="wrap reveal">
+   <h2 id="film-title">Bir dakikada YANKI</h2>
+   <p>Şebeke gidince çağrının mahallede nasıl ilerlediğini anlatan kısa film.</p>
+   <a href="assets/yanki-tanitim.mp4" class="film-still" data-video id="video" aria-label="Tanıtım filmini izle, 1 dakika 4 saniye">
+    <img src="assets/film.webp" width="1920" height="1080" alt="" loading="lazy">
+    <span class="film-play"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></span>
+    <span class="film-time" aria-hidden="true">01:04</span>
+   </a>
+  </div>
  </section>
  <section class="poster section" id="afis" aria-labelledby="poster-title">
   <div class="wrap poster-grid">
    <div class="poster-copy reveal">
-    <div class="label"><svg class="icon home" aria-hidden="true"><use href="#i-home"/></svg> Komşuların</div>
-    <h2 id="poster-title">Afişi as,<br><em>komşun da kursun.</em></h2>
+    <h2 id="poster-title">Afişi as,<br>komşun da kursun</h2>
     <p>Çevrende ne kadar çok YANKI varsa çağrın o kadar uzağa gider. İşe kendi apartmanından başla.</p>
     <ol class="poster-steps">
      <li><b>Yazdır</b><span>Tek sayfa A4. Siyah beyaz çıktıda da okunur.</span></li>
@@ -279,7 +283,7 @@
   </div>
  </aside>
  <section class="section faq wrap" id="sss">
-  <div><div class="label"><svg class="icon chat" aria-hidden="true"><use href="#i-chat"/></svg> SSS</div><h2>Sık sorulan<br><em>sorular.</em></h2></div>
+  <div><h2>Sık sorulan <br>sorular</h2></div>
   <div class="questions"><details><summary>İnternet bağlantısı gerekli mi?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yakındaki YANKI telefonlarıyla bağlantı için mobil internet veya kablosuz ağ gerekmez. Bluetooth ve Wi-Fi açık olmalı, gerekli cihaz izinleri verilmelidir. Yardım SMS’i için telefon şebekesi gerekir.</p></details>
 <details><summary>Çağrım 112’ye ya da resmî ekiplere gider mi?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Hayır. YANKI çağrıları otomatik olarak 112’ye veya resmî kurtarma ekiplerine iletmez. Şebeke varsa önce 112’yi ara.</p></details>
 <details><summary>Telefonumdaki SOS tuşundan farkı ne?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Telefonun SOS tuşu 112’yi arar veya acil durum kişilerine haber verir ve bunun için şebekeye ihtiyaç duyar. YANKI şebeke yokken yakındaki telefonlara ulaşır. Şebeke varsa önce SOS tuşunu kullan ya da 112’yi ara.</p></details>

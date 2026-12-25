@@ -86,7 +86,7 @@ h1 span+span{color:var(--orange);animation-delay:.13s}
 .hero-copy .actions{animation:arrive .9s .31s var(--ease) both}
 .bottom{position:absolute;bottom:clamp(24px,4.7vh,58px);left:0;right:0;display:flex;align-items:center;justify-content:space-between}
 .explore,#motion{display:inline-flex;align-items:center;gap:13px;font-size:14px;font-weight:500;letter-spacing:.005em;color:#d4dae3}
-.explore span,.circle,.back,.scene-top button,#auto,.scene-nav button,.panel-title button,.viewer-top button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0b111b6b;border:1px solid #ffffff38;transition:background .25s,border-color .25s,color .25s}
+.explore span,.circle,.back,#auto,.panel-title button,.viewer-top button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0b111b6b;border:1px solid #ffffff38;transition:background .25s,border-color .25s,color .25s}
 .explore .icon{width:18px;animation:nudge 2.6s infinite ease-in-out}
 .circle .icon{width:15px}
 #motion .play,.stopped #motion .pause{display:none}
@@ -97,20 +97,13 @@ h1 span+span{color:var(--orange);animation-delay:.13s}
 .wavelet i:nth-child(3){height:20px;animation-delay:-.35s}
 .wavelet i:nth-child(4){height:12px;animation-delay:-.9s}
 .wavelet i:nth-child(5){height:7px;animation-delay:-.15s}
-.explore:hover span,#motion:hover .circle,.back:hover,.scene-top button:hover,#auto:hover,.scene-nav button:not(:disabled):hover,.panel-title button:hover,.viewer-top button:hover{border-color:var(--orange);color:var(--orange);background:#ff883016}
+.explore:hover span,#motion:hover .circle,.back:hover,#auto:hover,.panel-title button:hover,.viewer-top button:hover{border-color:var(--orange);color:var(--orange);background:#ff883016}
 .facts{border-block:1px solid var(--line);background:#0a0f16}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:34px}
 .facts .wrap>div{display:flex;align-items:center;justify-content:center;gap:13px;font-weight:550;font-size:clamp(14px,1.15vw,19px);color:#c9d0db}
 .facts .wrap>div+div{border-left:1px solid var(--line)}
 .facts .icon{color:var(--orange);width:24px;height:24px}
 /* Film and lightbox */
-.film-banner{display:flex;align-items:center;gap:28px;padding:38px 4%;border-radius:24px;background:linear-gradient(90deg,#131e2d 5%,#0b121fbe 55%,#09142133),url(../assets/gece.webp) center 45%/cover;border:1px solid var(--line);transition:border .2s;margin-top:40px}
-.film-banner .go{margin-left:auto;width:30px;height:30px}
-.movie-icon{border-radius:50%;width:65px;height:65px;display:grid;place-items:center;color:#fff;background:#fff1;border:1px solid #fff5;transition:background .3s,transform .3s;flex:none}
-.film-banner:hover{border-color:#ff873d88}
-.film-banner:hover .movie-icon{background:#ff873d;transform:scale(1.08)}
-.film-banner small{font-size:14px;color:#c3cad3}
-.film-banner h3{margin-top:6px}
 dialog{border:0;color:var(--ink);width:min(93%,1100px,142vh);padding:0 0 12px;border-radius:18px;background:#0c1119;box-shadow:0 30px 90px #0008}
 dialog::backdrop{background:#030509de;backdrop-filter:blur(12px)}
 dialog[open]{animation:arrive .3s var(--ease)}
@@ -255,11 +248,6 @@ footer nav a{color:var(--dim)}
  .facts .icon{width:19px;height:19px}
  .section{padding-block:70px}
  h2{font-size:clamp(38px,9.8vw,50px)}
- .film-banner{gap:16px;padding:25px 18px;border-radius:18px}
- .film-banner h3{font-size:22px}
- .film-banner small{font-size:13px}
- .movie-icon{width:46px;height:46px}
- .film-banner .go{width:20px}
  .limits .wrap{padding-block:34px}
  .limits .wrap>div{flex-direction:column;gap:14px}
  .limits .wrap>p{padding:0}
@@ -285,7 +273,6 @@ footer nav a{color:var(--dim)}
  .brand{font-size:21px}
  .brand img{width:32px;height:32px}
  .facts .wrap>div{gap:4px;font-size:11px}
- .film-banner .go{display:none}
  .install-copy .actions{gap:12px}
  .install-copy .btn{padding-inline:12px}
  .tools{gap:8px}

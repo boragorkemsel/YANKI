@@ -1,11 +1,11 @@
-// Guided demonstration. Both the scroll narrative and the hold button drive this same scene.
+// Guided demonstration in three steps. It plays once when it comes into view; the hold button and the step titles drive the same scene.
 (() => {
   'use strict';
   const $=s=>document.querySelector(s);
   const canvas=$('#city'), ctx=canvas.getContext('2d'), cached=document.createElement('canvas');
   if(!ctx)return;
-  const steps=Array.from(document.querySelectorAll('.step')),pager=$('#progress');
-  const prev=$('#prev'),next=$('#next'),hold=$('#hold'),auto=$('#auto'),hint=$('#tryText');
+  const steps=Array.from(document.querySelectorAll('.step'));
+  const hold=$('#hold'),auto=$('#auto'),hint=$('#tryText');
   const ring=$('.hold circle'),lights=[],tau=2*Math.PI;
   const en=document.documentElement.lang==='en',L=(tr,e)=>en?e:tr;
   const labels=en?['No network','Help call','Phones connecting','Call spreading','Reply on its way']:['Şebeke yok','Yardım çağrısı','Telefonlar bağlanıyor','Çağrı iletiliyor','Yanıt dönüyor'];
@@ -13,14 +13,10 @@
   const points=[[142,376],[250,436],[348,366],[448,316],[555,251],[654,331],[755,270]];
   const orange='#ff9445',red='#ff6350',mint='#58f1c1',blue='#9ec8ef';
   const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
-  const durations=[1800,2000,2600,3500,3300];
-  const dots=steps.map((s,i)=>{
-    const b=document.createElement('button');
-    b.setAttribute('aria-label',L((i+1)+'. adım, ','Step '+(i+1)+', ')+s.querySelector('h3').textContent);
-    b.addEventListener('click',()=>go(i));pager.appendChild(b);return b;
-  });
-  let stage=-1,elapsed=0,time=0,running=false,mode='scroll',visible=false;
-  let raf=0,last=0,scale=1,W=0,H=0,holdStart=0,holdTimer,scrollQueued=false;
+  // Five phases of the drawing, shown as three steps.
+  const durations=[1500,1700,2000,3300,3200],stepOf=[0,0,1,1,2],firstOf=[0,2,4];
+  let stage=-1,elapsed=0,time=0,running=false,visible=false,played=false,stopAt=4;
+  let raf=0,last=0,scale=1,W=0,H=0,holdStart=0,holdTimer;
   let zoom=1,focus=0;
   const reduced=()=>document.documentElement.classList.contains('stopped');
   function status(text){if($('#stateText').textContent!==text)$('#stateText').textContent=text}
@@ -131,33 +127,29 @@
     if(stage===3&&sent===6)status(L('6 atlama tamamlandı','6 hops done'));
     if(stage===4&&reply===6)status(L('1 kişi yolda','1 person on the way'));
   }
-  // While playing, show just the matching paragraph alongside the canvas.
-  // Preserve each step's layout box, so the page never jumps on play or pause.
-  const trackArea=$('.steps');
-  function alignCopy(){
-    const manual=mode==='manual' && innerHeight>625;
-    trackArea.classList.toggle('following',manual);
-    if(!manual)return;
-    const scene=$('.scene').getBoundingClientRect();
-    const text=steps[stage];
-    const origin=trackArea.getBoundingClientRect().top;
-    const baseY=text.offsetTop+text.offsetHeight/2;
-    const midpoint=small.matches ? Math.max($('.sticky').getBoundingClientRect().bottom+text.offsetHeight*.43,centerY()) : scene.top+scene.height/2;
-    const offset=midpoint-origin-baseY;
-    text.style.setProperty('--follow',Math.round(offset)+'px');
+  const ended=()=>stage===4&&elapsed>=durations[4];
+  function progress(){
+    const now=stepOf[stage];
+    steps.forEach((step,i)=>{
+      let k=i<now?1:0;
+      if(i===now){
+        const from=firstOf[i],to=i===2?5:firstOf[i+1];
+        const total=durations.slice(from,to).reduce((a,b)=>a+b),done=durations.slice(from,stage).reduce((a,b)=>a+b,0);
+        k=reduced()?1:clamp((done+Math.min(elapsed,durations[stage]))/total);
+      }
+      step.style.setProperty('--done',k.toFixed(3));
+    });
   }
-  function select(n,force=false){
-    if(n===stage && !force)return;
+  function select(n){
     stage=n;elapsed=0;
     steps.forEach((step,i)=>{
-      step.classList.toggle('current',i===stage);
-      if(i===stage)dots[i].setAttribute('aria-current','step');else dots[i].removeAttribute('aria-current');
+      step.classList.toggle('current',i===stepOf[n]);
+      if(i===stepOf[n])step.setAttribute('aria-current','step');else step.removeAttribute('aria-current');
     });
-    prev.disabled=!stage;next.disabled=stage===4;
-    status(labels[n]);alignCopy();draw();
+    status(labels[n]);progress();draw();
   }
   function playState(v){
-    running=v;auto.classList.toggle('playing',v);
+    running=v;auto.classList.toggle('playing',v);auto.classList.toggle('ended',!v&&ended());
     auto.title=v?L('Duraklat','Pause'):L('Oynat','Play');
     auto.setAttribute('aria-label',v?L('Simülasyonu duraklat','Pause the simulation'):L('Simülasyonu oynat','Play the simulation'));
   }
@@ -166,22 +158,23 @@
   function frame(now){
     const delta=last?Math.min(850,now-last):0;
     last=now;time+=delta;
-    if(mode==='scroll'||running)elapsed+=delta;
+    if(running)elapsed+=delta;
     if(holdStart)ring.style.strokeDashoffset=String(100*(1-clamp((now-holdStart)/HOLD)));
     if(running&&elapsed>=durations[stage]){
       if(stage===4){
         playState(false);
-        hint.textContent=L('Deneme bitti · 1 kişi yolda','Demo done · 1 person on the way');
-      }else select(stage+1);
+        hint.textContent=prompt;
+      }else if(stage===stopAt)playState(false);
+      else select(stage+1);
     }
-    if(!reduced()&&(mode==='scroll'||running)){
+    if(!reduced()){
       const z=stage===1?1.16:stage===0?1.045:1;
       zoom+=(z-zoom)*.055;
       focus+=((stage===1?44:0)-focus)*.055;
     }
-    draw();
+    progress();draw();
     raf=0;
-    if(holdStart || running || (mode==='scroll'&&!reduced()))raf=requestAnimationFrame(frame);
+    if(holdStart||running||!reduced())raf=requestAnimationFrame(frame);
   }
   function sync(){
     const active=visible&&!document.hidden&&!document.querySelector('dialog[open]');
@@ -189,43 +182,15 @@
     if(reduced()){zoom=1;focus=0;draw()}
     if(!raf){last=0;raf=requestAnimationFrame(frame)}
   }
-  function play(from){
-    mode='manual';
-    if(from!==undefined)select(from,true);
-    hint.textContent=L('Simülasyon oynatılıyor','Simulation playing');
-    playState(true);alignCopy();sync();
+  function play(from,until=4){
+    if(from!==undefined)select(from);
+    played=true;stopAt=until;
+    hint.textContent=until===4?L('Simülasyon oynatılıyor','Simulation playing'):prompt;
+    playState(true);sync();
   }
   function pause(){
-    mode='manual';playState(false);alignCopy();hint.textContent=L('Simülasyon duraklatıldı','Simulation paused');
+    playState(false);hint.textContent=L('Simülasyon duraklatıldı','Simulation paused');
   }
-  const small=matchMedia('(max-width:820px)');
-  function centerY(){
-    if(innerHeight<=625)return innerHeight/2;
-    if(small.matches)return (parseFloat(getComputedStyle($('.sticky')).top)+$('.sticky').offsetHeight+innerHeight)/2;
-    return innerHeight*.53;
-  }
-  function go(n){
-    if(n<0||n>=steps.length)return;
-    mode='scroll';playState(false);hint.textContent=prompt;
-    select(n,true);sync();
-    if(innerHeight<=625)return;
-    const r=steps[n].getBoundingClientRect();
-    window.scrollBy({top:r.top+r.height/2-centerY(),behavior:reduced()?'instant':'smooth'});
-  }
-  function track(){
-    scrollQueued=false;
-    if(!visible||holdStart)return;
-    if(innerHeight<=625){trackArea.classList.remove('following');return}
-    const center=centerY();
-    const distances=steps.map(step=>{
-      const r=step.getBoundingClientRect();
-      return Math.abs(r.top+r.height/2-center);
-    });
-    const nearest=distances.indexOf(Math.min(...distances));
-    if(mode==='manual'){playState(false);mode='scroll';hint.textContent=prompt;alignCopy()}
-    select(nearest);sync();
-  }
-  const schedule=()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(track)}};
   function begin(){
     if(holdStart)return;
     playState(false);holdStart=performance.now();
@@ -238,7 +203,7 @@
   function end(){
     if(!holdStart)return;
     clearTimeout(holdTimer);holdStart=0;ring.style.strokeDashoffset='100';
-    hint.textContent=prompt;mode='scroll';alignCopy();sync();
+    hint.textContent=prompt;sync();
   }
   hold.addEventListener('pointerdown',e=>{
     if(e.button!==0 || !e.isPrimary)return;
@@ -252,23 +217,25 @@
   hold.addEventListener('keyup',end);
   hold.addEventListener('blur',end);
   hold.addEventListener('click',e=>{if(e.detail===0&&!holdStart)play(1)});
-  prev.addEventListener('click',()=>go(stage-1));
-  next.addEventListener('click',()=>go(stage+1));
-  $('#replay').addEventListener('click',()=>play(0));
+  // A title shows its own step and stops there.
+  steps.forEach((step,i)=>step.querySelector('button').addEventListener('click',()=>play(firstOf[i],i===2?4:firstOf[i+1]-1)));
   auto.addEventListener('click',()=>{
     if(running)pause();
-    else if(mode==='manual'&&elapsed<durations[stage])play();
-    else play(stage===4?0:stage);
+    else if(ended())play(0);
+    else if(elapsed>=durations[stage])play(stage+1);
+    else play();
   });
-  addEventListener('scroll',schedule,{passive:true});
-  addEventListener('resize',schedule);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)end();sync()});
   document.addEventListener('motionchange',()=>{if(reduced()&&running)pause();sync()});
   new ResizeObserver(()=>{if(visible){resize();sync()}}).observe(canvas);
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
-    if(visible){resize();track()}else end();
+    if(visible)resize();else end();
     sync();
   },{rootMargin:'100px 0px'}).observe(canvas);
+  new IntersectionObserver(([entry],self)=>{ // first time the scene is really on screen
+    if(!entry.isIntersecting||played)return;
+    self.disconnect();if(!reduced())play(0);
+  },{threshold:.55}).observe(canvas);
   select(0);
 })();

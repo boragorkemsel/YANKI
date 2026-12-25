@@ -15,16 +15,17 @@
   <link rel="alternate" hreflang="tr" href="../">
   <link rel="alternate" hreflang="en" href="./">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&(!location.hash||location.hash==='#basla'))document.documentElement.classList.add('intro')</script>
   <link rel="preload" as="image" href="../assets/gece.webp" fetchpriority="high">
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/main.css">
-  <link rel="stylesheet" href="../css/scenes.css">
-  <link rel="stylesheet" href="../css/extra.css">
-  <script src="../js/site.js" defer></script>
-  <script src="../js/network.js" defer></script>
-  <script src="../js/district.js" defer></script>
-  <script src="../js/city.js" defer></script>
+  <link rel="preload" as="image" href="../assets/karanlik.webp">
+  <link rel="stylesheet" href="../css/fonts.css?v=1228">
+  <link rel="stylesheet" href="../css/main.css?v=1228">
+  <link rel="stylesheet" href="../css/scenes.css?v=1228">
+  <link rel="stylesheet" href="../css/extra.css?v=1228">
+  <script src="../js/site.js?v=1228" defer></script>
+  <script src="../js/network.js?v=1228" defer></script>
+  <script src="../js/district.js?v=1228" defer></script>
+  <script src="../js/city.js?v=1228" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -92,7 +93,9 @@
 <main id="icerik">
  <section class="hero" id="basla" aria-labelledby="headline">
   <div class="panorama" aria-hidden="true">
-   <img src="../assets/gece.webp" alt="" width="1672" height="941" fetchpriority="high">
+   <img class="unlit" src="../assets/karanlik.webp" alt="" width="1672" height="941">
+   <img class="lit" src="../assets/gece.webp" alt="" width="1672" height="941" fetchpriority="high">
+   <canvas id="power"></canvas>
    <canvas id="mesh"></canvas>
   </div>
   <div class="wrap hero-layout">
@@ -121,42 +124,34 @@
  </div>
  <section class="how section wrap" id="nasil" aria-labelledby="how-title">
   <div class="section-head reveal">
-   <div><div class="label"><svg class="icon mesh" aria-hidden="true"><use href="#i-mesh"/></svg> How it works</div><h2 id="how-title">The journey <em>of a call.</em></h2></div>
-   <p>Scroll to see how the phones in a neighbourhood form a network, or try the simulation yourself.</p>
+   <h2 id="how-title">The journey of a call</h2>
+   <p>The network is down. With Bluetooth and Wi-Fi on, the phones nearby carry your call.</p>
   </div>
   <div class="story">
-   <div class="sticky">
-    <div class="scene">
-     <div class="scene-top">
-      <span class="status"><svg class="icon signal" aria-hidden="true"><use href="#i-signal"/></svg> <span id="stateText">No network</span></span>
-      <button id="replay" aria-label="Play the simulation from the start" title="Restart"><svg class="icon refresh" aria-hidden="true"><use href="#i-refresh"/></svg></button>
-     </div>
-     <canvas id="city" width="900" height="640" role="img" aria-label="In a sample neighbourhood a call reaches a helper through five phones in between. The reply comes back the same way."></canvas>
-     <div class="sim-bottom">
-      <button class="hold" id="hold" type="button" aria-label="Hold for 1.3 seconds to try the simulation" aria-describedby="simulation-warning">
-       <svg viewBox="0 0 64 64" aria-hidden="true"><circle pathLength="100" r="30" cx="32" cy="32"/></svg><svg class="icon sos" aria-hidden="true"><use href="#i-sos"/></svg>
-      </button>
-      <div><b id="tryText" role="status">Hold for 1.3 s to try</b><small id="simulation-warning">The demo sends no real call.</small></div>
-      <button id="auto" aria-label="Play the simulation" title="Play"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
-     </div>
+   <div class="scene">
+    <div class="scene-top">
+     <span class="status"><svg class="icon signal" aria-hidden="true"><use href="#i-signal"/></svg> <span id="stateText">No network</span></span>
     </div>
-    <div class="scene-nav"><button id="prev" aria-label="Previous step"><svg class="icon left" aria-hidden="true"><use href="#i-left"/></svg></button><div id="progress"></div><button id="next" aria-label="Next step"><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+    <canvas id="city" width="900" height="640" role="img" aria-label="In a sample neighbourhood a call reaches a helper through five phones in between. The reply comes back the same way."></canvas>
+    <div class="sim-bottom">
+     <button class="hold" id="hold" type="button" aria-label="Hold for 1.3 seconds to try the simulation" aria-describedby="simulation-warning">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle pathLength="100" r="30" cx="32" cy="32"/></svg><svg class="icon sos" aria-hidden="true"><use href="#i-sos"/></svg>
+     </button>
+     <div><b id="tryText" role="status">Hold for 1.3 s to try</b><small id="simulation-warning">The demo sends no real call.</small></div>
+     <button id="auto" type="button" aria-label="Play the simulation" title="Play"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon refresh" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+    </div>
    </div>
-   <div class="steps"><article class="step" id="adim-1"><span class="step-num">01 / 05</span><h3>When the network goes down</h3><p>Imagine you cannot reach a cell tower. With Bluetooth and Wi-Fi on, you can still reach the YANKI users near you.</p></article>
-<article class="step" id="adim-2"><span class="step-num">02 / 05</span><h3>Make a help call</h3><p>Hold the help button in the app for 1.3 seconds. Pick what happened and send. If you do not touch the screen for 20 seconds, the call sends itself.</p></article>
-<article class="step" id="adim-3"><span class="step-num">03 / 05</span><h3>Phones find each other</h3><p>YANKI phones nearby connect over Bluetooth and Wi-Fi. Every phone becomes part of the network.</p></article>
-<article class="step" id="adim-4"><span class="step-num">04 / 05</span><h3>The call spreads</h3><p>Your call, and your location if you added it, can travel up to six hops through connected phones.</p></article>
-<article class="step" id="adim-5"><span class="step-num">05 / 05</span><h3>The answer comes back</h3><p>When somebody taps “On my way”, their reply can return over the same network. You see how many people are coming.</p></article></div>
+   <ol class="steps">
+    <li class="step"><h3><button type="button">Call for help</button></h3><p>Hold the help button for 1.3 seconds, pick what happened and send. If you do not touch the screen for 20 seconds, the call sends itself.</p></li>
+    <li class="step"><h3><button type="button">The call goes phone to phone</button></h3><p>YANKI phones nearby connect to each other. Your call, and your location if you added it, can travel up to six hops.</p></li>
+    <li class="step"><h3><button type="button">The answer comes back</button></h3><p>When somebody taps “On my way”, their reply can return the same way. You see how many people are coming.</p></li>
+   </ol>
   </div>
-  <a href="../assets/yanki-tanitim.mp4" class="film-banner reveal" data-video id="video">
-   <span class="movie-icon"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></span><div><small>Film (in Turkish) · 01:04</small><h3>YANKI in one minute</h3></div><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg>
-  </a>
  </section>
  <section id="ozellikler" class="features section">
   <div class="wrap feature-grid">
    <div class="feature-copy">
-    <div class="label"><svg class="icon layers" aria-hidden="true"><use href="#i-layers"/></svg> Features</div>
-    <h2>The line is down.<br><em>Keep talking.</em></h2>
+    <h2>The line is down.<br>Keep talking.</h2>
 <div class="groups" role="group" aria-label="Feature groups"><button type="button" aria-pressed="true">Talk</button><button type="button" aria-pressed="false">Find</button><button type="button" aria-pressed="false">Prepare</button></div>
     <div id="feature-list"><div class="feature-group" data-group="0"><div class="feature"><h3><button aria-expanded="true" aria-controls="f0" data-f="0"><svg class="icon chat" aria-hidden="true"><use href="#i-chat"/></svg>Encrypted chat<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f0" >Send messages, photos and voice notes to people nearby without internet. Phones in between cannot read them.</p></div>
 <div class="feature"><h3><button aria-expanded="false" aria-controls="f1" data-f="1"><svg class="icon mic" aria-hidden="true"><use href="#i-mic"/></svg>Walkie-talkie<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f1" hidden>Hold to talk. Listen to the clip before it goes out to connected people.</p></div>
@@ -219,32 +214,41 @@
    </div>
   </div>
  </section>
- <section class="section team wrap" id="ekip">
-  <div class="section-head reveal">
-   <div><div class="label"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> Rescue</div><h2>Who is where,<br><em>who is coming?</em></h2></div>
-   <p>See calls by priority and distance. Pick one, change its state, and the marker on the map follows.</p>
+ <section class="team" id="ekip" aria-labelledby="team-title">
+  <div class="map-pane" id="supportMap">
+   <div class="map-stage">
+    <div class="pins"></div>
+    <span class="here">You</span>
+   </div>
+   <div class="legend"><span>Waiting</span><span>On the way</span><span>Reached</span></div>
   </div>
-  <div class="support">
+  <div class="wrap team-over">
+   <h2 id="team-title">Who is where, who is coming?</h2>
+   <p class="team-lead">See calls by priority and distance. Pick one and change its status, and the marker on the map changes too. The people and the map are examples.</p>
    <div class="panel">
     <div class="panel-title"><h3>Calls nearby</h3><button type="button" id="reset" aria-label="Reset the sample calls" title="Reset"><svg class="icon refresh" aria-hidden="true"><use href="#i-refresh"/></svg></button></div>
     <div class="sort" role="group" aria-label="Sort calls"><button aria-pressed="true">Priority</button><button aria-pressed="false">Distance</button><button aria-pressed="false">Newest</button></div>
     <div id="call-list"></div>
     <div class="action-row"><span id="selected" role="status"></span><button id="change" class="btn primary compact">I’m on my way</button></div>
    </div>
-   <div class="map-pane" id="supportMap">
-    <div class="map-tag"><svg class="icon map" aria-hidden="true"><use href="#i-map"/></svg> Sample map</div>
-    <div class="pins"></div>
-    <span class="here">You</span>
-    <div class="legend"><span>Waiting</span><span>On the way</span><span>Reached</span></div>
-   </div>
+   <p class="support-note">Everyone on the network sees “On my way” and “I’m here”. A reached call is not deleted; if the person keeps calling, it opens again.</p>
   </div>
-  <p class="support-note">“On my way” and “Reached” tell others on the network. A reached call is not deleted. If the person keeps calling, it shows as open again.</p>
+ </section>
+ <section class="cinema" id="film" aria-labelledby="film-title">
+  <div class="wrap reveal">
+   <h2 id="film-title">YANKI in one minute</h2>
+   <p>A short film on how a call moves through a neighbourhood when the network is gone. In Turkish.</p>
+   <a href="../assets/yanki-tanitim.mp4" class="film-still" data-video id="video" aria-label="Watch the film, 1 minute 4 seconds">
+    <img src="../assets/film.webp" width="1920" height="1080" alt="" loading="lazy">
+    <span class="film-play"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></span>
+    <span class="film-time" aria-hidden="true">01:04</span>
+   </a>
+  </div>
  </section>
  <section class="poster section" id="afis" aria-labelledby="poster-title">
   <div class="wrap poster-grid">
    <div class="poster-copy reveal">
-    <div class="label"><svg class="icon home" aria-hidden="true"><use href="#i-home"/></svg> Neighbours</div>
-    <h2 id="poster-title">Put up the poster,<br><em>get neighbours in.</em></h2>
+    <h2 id="poster-title">Put up the poster,<br>get neighbours in</h2>
     <p>The more YANKI phones around you, the further your call goes. Start with your own building.</p>
     <ol class="poster-steps">
      <li><b>Print it</b><span>One A4 page. Fine in black and white too.</span></li>
@@ -279,7 +283,7 @@
   </div>
  </aside>
  <section class="section faq wrap" id="sss">
-  <div><div class="label"><svg class="icon chat" aria-hidden="true"><use href="#i-chat"/></svg> FAQ</div><h2>Common<br><em>questions.</em></h2></div>
+  <div><h2>Common <br>questions</h2></div>
   <div class="questions"><details><summary>Does it need internet?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Connecting to YANKI phones nearby needs no mobile data and no Wi-Fi network. Bluetooth and Wi-Fi must be switched on and the permissions granted. Help SMS needs a mobile signal.</p></details>
 <details><summary>Does my call go to 112 or official teams?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. YANKI does not pass calls on to 112 or official rescue teams. If there is a signal, call 112 first.</p></details>
 <details><summary>How is it different from the SOS button on my phone?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The SOS button calls 112 or alerts your emergency contacts, and it needs a signal for that. YANKI reaches phones nearby when there is none. If there is a signal, use the SOS button or call 112 first.</p></details>

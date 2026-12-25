@@ -118,7 +118,7 @@
   const samples=[
     {name:'Ayşe',text:L('Enkaz altındayım','Under rubble'),meters:120,time:4,x:32,y:30,status:0,priority:0},
     {name:'Mehmet',text:L('Yaralıyım','Injured'),meters:38,time:1,x:63,y:49,status:0,priority:1},
-    {name:'Zeynep',text:L('Mahsur kaldım','Trapped'),meters:310,time:9,x:23,y:66,status:1,priority:2}
+    {name:'Zeynep',text:L('Mahsur kaldım','Trapped'),meters:310,time:9,x:11,y:78,status:1,priority:2}
   ];
   let calls,selected,sort;
   const labels=en?['Waiting','On the way','Reached']:['Bekliyor','Yolda','Ulaşıldı'];
@@ -127,7 +127,7 @@
   const list=$('#call-list'), pins=$('.pins');
   function choose(index){
     selected=index;
-    $$('[data-id]',document.querySelector('.support')).forEach(el=>{
+    $$('[data-id]',$('#ekip')).forEach(el=>{
       el.setAttribute('aria-pressed',String(+el.dataset.id===selected));
     });
     const call=calls[selected];
