@@ -22,9 +22,9 @@ Büyük bir depremde baz istasyonları ve internet çoğu zaman ilk saatlerde ç
 
 **Yardım çağrısı.** Yardım düğmesini basılı tutarsan çevrendeki YANKI kullanıcılarına ve kayıtlı yakınlarına durumun ve konumunla birlikte haber gider. Çağrı, aradaki telefonlar üzerinden en fazla 6 atlama ilerleyebilir, böylece menzil tek telefonun menzilinden daha uzağa ulaşır.
 
-**Şifreli mesajlaşma.** Bağlandığın kişilerle yazışırsın. Mesajlar uçtan uca şifrelidir, aradaki telefonlar içeriği okuyamaz. Dosya ve fotoğraf da gönderebilirsin.
+**Şifreli mesajlaşma.** Bağlandığın kişilerle yazışırsın. Mesajlar uçtan uca şifrelidir, aradaki telefonlar içeriği okuyamaz. Fotoğraf ve ses kaydı da gönderebilirsin.
 
-**Telsiz ve arama.** Basılı tutup konuşursun, kısa ses kaydı doğrudan bağlı kişilere gider. Doğrudan bağlı kişilerle sesli ve görüntülü arama da yapabilirsin.
+**Telsiz ve arama.** Basılı tutup konuşursun, kısa ses kaydı doğrudan bağlı kişilere gider. Doğrudan bağlı kişilerle sesli arama da yapabilirsin.
 
 **İnternetsiz harita.** İlini internet varken indirirsen sokaklar, hastaneler, eczaneler ve açık alanlar internetsiz de görünür. Yakınındaki kişilerin konumu haritada mesafe ve yönle gösterilir. En yakın hastane, eczane, itfaiye, polis ve toplanma alanını bulur, yürüyüş rotası çizer.
 
@@ -36,20 +36,28 @@ Büyük bir depremde baz istasyonları ve internet çoğu zaman ilk saatlerde ç
 
 **Acil araçlar.** Yüksek sesli düdük, fener ve SOS ışığı, tam ekran beyaz ışık ve internetsiz çalışan deprem rehberi tek yerde.
 
+**Tatbikat.** Deneme sinyali gerçek yardım çağrısıyla aynı yoldan gider. Kaç telefona, kaç atlamayla ulaştığını görürsün; kimsede alarm çalmaz, SMS gitmez.
+
+**Buluşma noktası.** Ailenle bir yer seçersiniz. Nokta yakınlarına şifreli gider ve internet yokken yol gösterir.
+
+**Sağlık kartı.** Kan grubu, alerji, ilaç ve özel durum telefonda şifreli durur. İstersen yardım çağrına eklenir; o zaman çağrıyı alan herkes okuyabilir.
+
+**İnternetsiz paylaşma.** Uygulamayı Quick Share ya da Bluetooth ile yanındaki telefona gönderirsin.
+
 **Pil dostu.** Pil düşünce arama ve konum güncelleme seyrekleşir. Otomatik, açık ve kapalı modları var.
 
 ## Nasıl çalışır?
 
-YANKI, Google'ın Nearby Connections altyapısını kullanır ve telefonları kümeler hâlinde birbirine bağlar. Bağlandığın kişileri bir kez doğrularsın. Yardım çağrıları imzalı paketler olarak komşu telefonlara iletilir. İmzayı yalnızca çağrıyı başlatan telefon atabilir, ağ sahte çağrıyı kabul etmez. Paketler eski ya da fazla sık gelirse atılır.
+YANKI, Google'ın Nearby Connections altyapısını kullanır ve telefonları kümeler hâlinde birbirine bağlar. Yakındaki YANKI telefonları kendiliğinden bağlanır, yakınlarını listene sen eklersin. Yardım çağrıları imzalı paketler olarak komşu telefonlara iletilir; aradaki telefonlar çağrıyı değiştiremez. İmza, çağıranın kim olduğunu kanıtlamaz, bu yüzden tanımadığın çağrılar "doğrulanmamış" görünür. Paketler eski ya da fazla sık gelirse atılır.
 
-Mesajların ve konumun internete gitmez. İnternet izni yalnızca harita karolarını indirmek içindir.
+Mesajların ve konumun internete gitmez. İnternet yalnızca harita indirmek ve yeni sürümü denetlemek için kullanılır.
 
 ## Kurulum
 
 1. [Releases](https://github.com/boragorkemsel/YANKI/releases/latest) sayfasından son `.apk` dosyasını indir.
 2. Dosyayı aç ve "bilinmeyen kaynaklardan yükleme" iznini ver. Play Protect uyarırsa "Yine de yükle" de.
 3. Açılışta adını yaz ve izinleri ver: yakındaki cihazlar, konum, bildirim, mikrofon.
-4. **Afet olmadan önce** yakınlarına da uygulamayı kurdur, birbirinizi kişi olarak ekleyin ve ilinin haritasını indir.
+4. **Afet olmadan önce** yakınlarına da uygulamayı kurdur, birbirinizi yakın olarak ekleyin, buluşma noktası seçin, ilinin haritasını indir ve bir tatbikat yap.
 
 Ağın çalışması için telefonunda Bluetooth ve Wi-Fi açık olmalı. Uygulama Google Play hizmetleri ister, Google hizmeti olmayan Huawei cihazlarında çalışmaz.
 
@@ -60,16 +68,9 @@ Ağın çalışması için telefonunda Bluetooth ve Wi-Fi açık olmalı. Uygula
 - Telefon pil tasarrufu uygulamayı arka planda kapatabilir. Uygulamayı açık tutmak en güvenli yoldur.
 - Henüz Google Play'de yok, kurulum yukarıdaki gibi yapılır.
 
-## Geliştirme
+## Güncelleme
 
-Proje Android Studio ile açılır. Arayüz kod ile yazılmıştır, XML yerleşim yoktur. Şifreleme, yönlendirme ve veri yapıları `core` modülündedir ve Android'siz test edilebilir.
-
-```
-bash test-core.sh          # çekirdek birim testleri
-gradle :app:assembleDebug  # APK
-```
-
-APK, `.github/workflows` altındaki GitHub Actions iş akışıyla derlenir. Debug imzası derlemeler arasında değiştiği için güncellemede uygulamayı silip yeniden kurmak gerekebilir, bu uygulama verisini ve kimliği siler. Sürüm geçmişi: [CHANGELOG.md](CHANGELOG.md).
+Yeni sürümler uygulamanın içinden gelir. İndirilen dosya kurulmadan önce denetlenir ve yalnızca aynı imzayla hazırlanmışsa kurulur. Verilerin silinmez. Sürüm geçmişi: [Releases](https://github.com/boragorkemsel/YANKI/releases).
 
 Harita verisi © OpenStreetMap katkıcıları (ODbL). Temel harita: Natural Earth.
 
@@ -77,4 +78,4 @@ Harita verisi © OpenStreetMap katkıcıları (ODbL). Temel harita: Natural Eart
 
 ## English
 
-**YANKI** is an offline emergency network for Android. When cell towers and internet are down after an earthquake, nearby phones connect directly over Bluetooth and Wi-Fi (Google Nearby Connections) and relay end-to-end encrypted messages and signed help calls hop by hop, with no internet, account or server. It also has an offline map, push-to-talk radio, voice and video calls, a missing-person board, a hot/cold direction finder, and emergency tools (siren, flashlight SOS, quake guide). It does not replace 112 or official services, and delivery is not guaranteed. Install the APK from [Releases](https://github.com/boragorkemsel/YANKI/releases/latest).
+**YANKI** is an offline emergency network for Android. When cell towers and internet are down after an earthquake, nearby phones connect directly over Bluetooth and Wi-Fi (Google Nearby Connections) and relay end-to-end encrypted messages and signed help calls hop by hop, with no internet, account or server. It also has an offline map, push-to-talk radio, voice calls, a missing-person board, a family meeting point, an optional health card, a drill mode, a hot/cold direction finder, and emergency tools (siren, flashlight SOS, quake guide). It does not replace 112 or official services, and delivery is not guaranteed. Install the APK from [Releases](https://github.com/boragorkemsel/YANKI/releases/latest).
