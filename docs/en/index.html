@@ -25,7 +25,6 @@
   <script src="../js/network.js" defer></script>
   <script src="../js/district.js" defer></script>
   <script src="../js/city.js" defer></script>
-  <script src="../js/reach.js" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -80,11 +79,11 @@
    <a href="#nasil">How it works</a>
    <a href="#ozellikler">Features</a>
    <a href="#ekip">Rescue</a>
-   <a href="#mahalle">Your area</a>
+   <a href="#afis">Poster</a>
    <a href="#sss">FAQ</a>
   </nav>
   <div class="tools">
-   <a href="../" class="lang" lang="tr" hreflang="tr" aria-label="Türkçe sürüm">TR</a>
+   <a href="../" class="lang" lang="tr" hreflang="tr" aria-label="Türkçe sürüm"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><path fill="#e30a17" d="M0 0h60v40H0z"/><circle cx="21.25" cy="20" r="10" fill="#fff"/><circle cx="23.75" cy="20" r="8" fill="#e30a17"/><path fill="#fff" d="m29.17 20 9.05 2.94-5.59-7.69v9.51l5.59-7.69z"/></svg>TR</a>
    <a href="#indir" class="btn compact"><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span></a>
    <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
@@ -144,7 +143,7 @@
     <div class="scene-nav"><button id="prev" aria-label="Previous step"><svg class="icon left" aria-hidden="true"><use href="#i-left"/></svg></button><div id="progress"></div><button id="next" aria-label="Next step"><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></button></div>
    </div>
    <div class="steps"><article class="step" id="adim-1"><span class="step-num">01 / 05</span><h3>When the network goes down</h3><p>Imagine you cannot reach a cell tower. With Bluetooth and Wi-Fi on, you can still reach the YANKI users near you.</p></article>
-<article class="step" id="adim-2"><span class="step-num">02 / 05</span><h3>Make a help call</h3><p>Hold the help button in the app for 1.3 seconds. Pick what happened, add a short note if you like, and send.</p></article>
+<article class="step" id="adim-2"><span class="step-num">02 / 05</span><h3>Make a help call</h3><p>Hold the help button in the app for 1.3 seconds. Pick what happened and send. If you do not touch the screen for 20 seconds, the call sends itself.</p></article>
 <article class="step" id="adim-3"><span class="step-num">03 / 05</span><h3>Phones find each other</h3><p>YANKI phones nearby connect over Bluetooth and Wi-Fi. Every phone becomes part of the network.</p></article>
 <article class="step" id="adim-4"><span class="step-num">04 / 05</span><h3>The call spreads</h3><p>Your call, and your location if you added it, can travel up to six hops through connected phones.</p></article>
 <article class="step" id="adim-5"><span class="step-num">05 / 05</span><h3>The answer comes back</h3><p>When somebody taps “On my way”, their reply can return over the same network. You see how many people are coming.</p></article></div>
@@ -241,31 +240,36 @@
   </div>
   <p class="support-note">“On my way” and “Reached” tell others on the network. A reached call is not deleted. If the person keeps calling, it shows as open again.</p>
  </section>
- <section class="reach section" id="mahalle" aria-labelledby="reach-title">
-  <div class="wrap">
-   <div class="section-head reveal">
-    <div><div class="label"><svg class="icon phone" aria-hidden="true"><use href="#i-phone"/></svg> Your area</div><h2 id="reach-title">Neighbours carry<br><em>your voice further.</em></h2></div>
-    <p>Move the slider to see how far your call goes as more neighbours install YANKI.</p>
+ <section class="poster section" id="afis" aria-labelledby="poster-title">
+  <div class="wrap poster-grid">
+   <div class="poster-copy reveal">
+    <div class="label"><svg class="icon home" aria-hidden="true"><use href="#i-home"/></svg> Neighbours</div>
+    <h2 id="poster-title">Put up the poster,<br><em>get neighbours in.</em></h2>
+    <p>The more YANKI phones around you, the further your call goes. Start with your own building.</p>
+    <ol class="poster-steps">
+     <li><b>Print it</b><span>One A4 page. Fine in black and white too.</span></li>
+     <li><b>Put it by the entrance</b><span>Next to the lift or the front door is where most people see it.</span></li>
+     <li><b>Neighbours scan it</b><span>The QR code brings them here to install.</span></li>
+    </ol>
+    <div class="actions"><a class="btn primary" href="../assets/yanki-poster-en.pdf" download><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg>Download the poster</a><span class="hint">PDF, A4</span></div>
    </div>
-   <div class="reach-grid">
-    <div class="reach-map"><canvas id="reach" role="img" aria-label="Phones a call reaches in a sample neighbourhood"></canvas><span class="reach-tag"><svg class="icon hand" aria-hidden="true"><use href="#i-hand"/></svg> Tap to move yourself</span></div>
-    <div class="reach-side">
-     <label for="share-range"><output id="share-out" for="share-range">4</output> in 100 people have YANKI</label>
-     <input id="share-range" type="range" min="1" max="40" value="4" step="1">
-     <div class="range-ends" aria-hidden="true"><span>1 in 100</span><span>40 in 100</span></div>
-     <div class="reach-numbers" role="status" aria-live="polite">
-      <div><b id="reach-count">0</b><span>phones get your call</span></div>
-      <div><b id="reach-far">0 m</b><span>farthest phone</span></div>
-     </div>
-     <p id="reach-word"></p>
-     <small>A simplified example: 2,000 people in 600 × 420 metres, 40 metres between two phones, 6 hops at most. Real range depends on buildings, phones and the crowd.</small>
+   <div class="entrance" aria-hidden="true">
+     <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMax slice">
+      <defs><linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc489" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></linearGradient><linearGradient id="pane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24374f"/><stop offset="1" stop-color="#111d2d"/></linearGradient></defs>
+      <path fill="#18222f" d="M0 0h640v520H0z"/>
+      <path stroke="#0f1722" stroke-width="2" fill="none" d="M0 64h640M0 128h640M0 192h640M0 256h640M0 320h640M0 384h640M0 448h640M80 0v64M240 0v64M400 0v64M560 0v64M160 64v64M320 64v64M480 64v64M80 128v64M240 128v64M400 128v64M560 128v64M160 192v64M320 192v64M480 192v64M80 256v64M240 256v64M400 256v64M560 256v64M160 320v64M320 320v64M480 320v64M80 384v64M240 384v64M400 384v64M560 384v64M160 448v64M320 448v64M480 448v64"/>
+      <path fill="#0b121c" d="M372 56h268v464H372z"/>
+      <path fill="#2b3a4e" d="M384 68h256v452H384z"/>
+      <path fill="url(#pane)" d="M400 84h104v420H400zM520 84h120v420H520z"/>
+      <path stroke="#ffffff14" stroke-width="10" d="m410 250 84-120M410 300l84-120M534 330l106-150"/>
+      <path fill="#9fb2cb" d="M489 270h6v96h-6zM527 270h6v96h-6z"/>
+      <rect x="318" y="176" width="42" height="150" rx="7" fill="#0c131d" stroke="#33435a"/>
+      <path fill="#51647f" d="M326 214h26v8h-26zM326 230h26v8h-26zM326 246h26v8h-26zM326 262h26v8h-26zM326 278h26v8h-26z"/><circle cx="339" cy="195" r="7" fill="#1d2a3b" stroke="#51647f"/><circle cx="339" cy="306" r="5" fill="#ff873d"/>
+      <path fill="#2b3a4e" d="M118 0h84v12h-84z"/><path fill="#ffd9b0" d="M128 12h64l6 10h-76z"/><path fill="url(#lamp)" d="M122 22h76l150 498H-28z"/>
+      <path fill="#0d141e" d="M0 504h640v16H0z"/>
+     </svg>
+     <a href="../assets/yanki-poster-en.pdf" class="poster-thumb" tabindex="-1"><i></i><i></i><img src="../assets/poster-en.webp" width="840" height="1188" alt="" loading="lazy"></a>
     </div>
-   </div>
-   <div class="poster-card reveal">
-    <a href="../assets/yanki-poster-en.pdf" class="poster-thumb" tabindex="-1" aria-hidden="true"><img src="../assets/poster-en.webp" width="420" height="594" alt="" loading="lazy"></a>
-    <div><h3>Put it up in your building</h3><p>An A4 poster with a QR code. Print it, put it up, and neighbours can scan it to get here.</p>
-     <div class="actions"><a class="btn primary" href="../assets/yanki-poster-en.pdf" download><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg>Download the poster</a><span class="hint">PDF · A4 · fine in black and white</span></div></div>
-   </div>
   </div>
  </section>
  <aside class="limits">
@@ -280,10 +284,8 @@
 <details><summary>Does my call go to 112 or official teams?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. YANKI does not pass calls on to 112 or official rescue teams. If there is a signal, call 112 first.</p></details>
 <details><summary>How is it different from the SOS button on my phone?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The SOS button calls 112 or alerts your emergency contacts, and it needs a signal for that. YANKI reaches phones nearby when there is none. If there is a signal, use the SOS button or call 112 first.</p></details>
 <details><summary>How far does my call reach?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>There is no fixed range and no guarantee. It depends on the phones, the obstacles and how many people nearby use YANKI. A call travels at most six hops from phone to phone. The Drill in the app shows how many phones it reaches around you.</p></details>
-<details><summary>Who can see my information?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Only the person you write to reads your chats. Everyone in range sees your help call, because anyone should be able to help. Details are on the <a href="security.html">security page</a>.</p></details>
 <details><summary>Can I use it on an iPhone?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Right now YANKI is only available for Android 8 and later. The app itself is in Turkish.</p></details>
 <details><summary>Can my location be found without internet?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The phone can get a position from satellites. Indoors or under rubble it may be inaccurate or missing. For the offline map, download your area’s map pack in advance.</p></details>
-<details><summary>Does the demo on this site send a real call?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. The network, people and calls on this page are examples. The demo does not use Bluetooth, does not ask for your location and notifies nobody.</p></details>
 <details><summary>Where do I get the APK?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Only from <a href="https://github.com/boragorkemsel/YANKI/releases/latest">YANKI’s official GitHub releases</a>. Without internet, somebody you know can send it from their own phone with “YANKI’yi paylaş”; do not install a file from a stranger. After installing you can switch off the “install from this source” permission you gave your browser.</p></details></div>
  </section>
  <section class="install" id="indir">

@@ -25,7 +25,6 @@
   <script src="js/network.js" defer></script>
   <script src="js/district.js" defer></script>
   <script src="js/city.js" defer></script>
-  <script src="js/reach.js" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -80,11 +79,11 @@
    <a href="#nasil">Nasıl çalışır?</a>
    <a href="#ozellikler">Özellikler</a>
    <a href="#ekip">Kurtarma ekibi</a>
-   <a href="#mahalle">Mahallen</a>
+   <a href="#afis">Afiş</a>
    <a href="#sss">SSS</a>
   </nav>
   <div class="tools">
-   <a href="en/" class="lang" lang="en" hreflang="en" aria-label="English version">EN</a>
+   <a href="en/" class="lang" lang="en" hreflang="en" aria-label="English version"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><clipPath id="uk"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path stroke="#c8102e" stroke-width="5" clip-path="url(#uk)" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</a>
    <a href="#indir" class="btn compact"><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg><span>İndir</span></a>
    <button id="menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
@@ -144,7 +143,7 @@
     <div class="scene-nav"><button id="prev" aria-label="Önceki adım"><svg class="icon left" aria-hidden="true"><use href="#i-left"/></svg></button><div id="progress"></div><button id="next" aria-label="Sonraki adım"><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></button></div>
    </div>
    <div class="steps"><article class="step" id="adim-1"><span class="step-num">01 / 05</span><h3>Şebeke kesildiğinde</h3><p>Baz istasyonuna erişemediğini düşün. Bluetooth ve Wi-Fi açıkken yakınındaki YANKI kullanıcılarıyla iletişim kurabilirsin.</p></article>
-<article class="step" id="adim-2"><span class="step-num">02 / 05</span><h3>Yardım çağrısı oluştur</h3><p>Uygulamada yardım düğmesini 1,3 saniye basılı tut. Durumunu seç, istersen kısa bir not ekle ve gönder.</p></article>
+<article class="step" id="adim-2"><span class="step-num">02 / 05</span><h3>Yardım çağrısı oluştur</h3><p>Uygulamada yardım düğmesini 1,3 saniye basılı tut. Durumunu seç ve gönder. 20 saniye dokunmazsan çağrı kendiliğinden gider.</p></article>
 <article class="step" id="adim-3"><span class="step-num">03 / 05</span><h3>Telefonlar birbirini bulur</h3><p>Yakındaki YANKI telefonları Bluetooth ve Wi-Fi ile birbirine bağlanır. Her telefon ağın bir parçası olur.</p></article>
 <article class="step" id="adim-4"><span class="step-num">04 / 05</span><h3>Çağrı mahalleye yayılır</h3><p>Çağrın ve varsa konumun, bağlı telefonlar üzerinden altı atlamaya kadar ilerleyebilir.</p></article>
 <article class="step" id="adim-5"><span class="step-num">05 / 05</span><h3>Yanıt sana döner</h3><p>Birisi “Yoldayım” dediğinde yanıtı aynı ağ üzerinden geri gelebilir. Ekranda kaç kişinin yola çıktığını görürsün.</p></article></div>
@@ -241,31 +240,36 @@
   </div>
   <p class="support-note">“Yoldayım” ve “Ulaştım” işaretleri ağdaki diğer kişilere bilgi verir. Ulaşılan çağrı silinmez. Kişi yayına devam ederse çağrı tekrar açık görünür.</p>
  </section>
- <section class="reach section" id="mahalle" aria-labelledby="reach-title">
-  <div class="wrap">
-   <div class="section-head reveal">
-    <div><div class="label"><svg class="icon phone" aria-hidden="true"><use href="#i-phone"/></svg> Mahallen</div><h2 id="reach-title">Komşun kurarsa<br><em>sesin uzağa gider.</em></h2></div>
-    <p>Çubuğu kaydır, mahallende kaç kişi YANKI kurarsa çağrının nereye kadar gittiğini gör.</p>
+ <section class="poster section" id="afis" aria-labelledby="poster-title">
+  <div class="wrap poster-grid">
+   <div class="poster-copy reveal">
+    <div class="label"><svg class="icon home" aria-hidden="true"><use href="#i-home"/></svg> Komşuların</div>
+    <h2 id="poster-title">Afişi as,<br><em>komşun da kursun.</em></h2>
+    <p>Çevrende ne kadar çok YANKI varsa çağrın o kadar uzağa gider. İşe kendi apartmanından başla.</p>
+    <ol class="poster-steps">
+     <li><b>Yazdır</b><span>Tek sayfa A4. Siyah beyaz çıktıda da okunur.</span></li>
+     <li><b>Girişe as</b><span>Asansörün yanı ya da kapı girişi en çok görülen yerdir.</span></li>
+     <li><b>Komşun okutsun</b><span>QR kod bu siteye getirir, kurulum buradan yapılır.</span></li>
+    </ol>
+    <div class="actions"><a class="btn primary" href="assets/yanki-afis.pdf" download><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg>Afişi indir</a><span class="hint">PDF, A4</span></div>
    </div>
-   <div class="reach-grid">
-    <div class="reach-map"><canvas id="reach" role="img" aria-label="Örnek mahallede çağrının ulaştığı telefonlar"></canvas><span class="reach-tag"><svg class="icon hand" aria-hidden="true"><use href="#i-hand"/></svg> Yerini değiştirmek için dokun</span></div>
-    <div class="reach-side">
-     <label for="share-range">Her 100 kişiden <output id="share-out" for="share-range">4</output> kişide YANKI var</label>
-     <input id="share-range" type="range" min="1" max="40" value="4" step="1">
-     <div class="range-ends" aria-hidden="true"><span>1 kişi</span><span>40 kişi</span></div>
-     <div class="reach-numbers" role="status" aria-live="polite">
-      <div><b id="reach-count">0</b><span>telefon çağrını alır</span></div>
-      <div><b id="reach-far">0 m</b><span>en uzaktaki telefon</span></div>
-     </div>
-     <p id="reach-word"></p>
-     <small>Basitleştirilmiş örnek: 600 × 420 metrede 2.000 kişi, iki telefon arası 40 metre, en fazla 6 atlama. Gerçek menzil binalara, telefonlara ve kalabalığa göre değişir.</small>
+   <div class="entrance" aria-hidden="true">
+     <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMax slice">
+      <defs><linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc489" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></linearGradient><linearGradient id="pane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24374f"/><stop offset="1" stop-color="#111d2d"/></linearGradient></defs>
+      <path fill="#18222f" d="M0 0h640v520H0z"/>
+      <path stroke="#0f1722" stroke-width="2" fill="none" d="M0 64h640M0 128h640M0 192h640M0 256h640M0 320h640M0 384h640M0 448h640M80 0v64M240 0v64M400 0v64M560 0v64M160 64v64M320 64v64M480 64v64M80 128v64M240 128v64M400 128v64M560 128v64M160 192v64M320 192v64M480 192v64M80 256v64M240 256v64M400 256v64M560 256v64M160 320v64M320 320v64M480 320v64M80 384v64M240 384v64M400 384v64M560 384v64M160 448v64M320 448v64M480 448v64"/>
+      <path fill="#0b121c" d="M372 56h268v464H372z"/>
+      <path fill="#2b3a4e" d="M384 68h256v452H384z"/>
+      <path fill="url(#pane)" d="M400 84h104v420H400zM520 84h120v420H520z"/>
+      <path stroke="#ffffff14" stroke-width="10" d="m410 250 84-120M410 300l84-120M534 330l106-150"/>
+      <path fill="#9fb2cb" d="M489 270h6v96h-6zM527 270h6v96h-6z"/>
+      <rect x="318" y="176" width="42" height="150" rx="7" fill="#0c131d" stroke="#33435a"/>
+      <path fill="#51647f" d="M326 214h26v8h-26zM326 230h26v8h-26zM326 246h26v8h-26zM326 262h26v8h-26zM326 278h26v8h-26z"/><circle cx="339" cy="195" r="7" fill="#1d2a3b" stroke="#51647f"/><circle cx="339" cy="306" r="5" fill="#ff873d"/>
+      <path fill="#2b3a4e" d="M118 0h84v12h-84z"/><path fill="#ffd9b0" d="M128 12h64l6 10h-76z"/><path fill="url(#lamp)" d="M122 22h76l150 498H-28z"/>
+      <path fill="#0d141e" d="M0 504h640v16H0z"/>
+     </svg>
+     <a href="assets/yanki-afis.pdf" class="poster-thumb" tabindex="-1"><i></i><i></i><img src="assets/afis.webp" width="840" height="1188" alt="" loading="lazy"></a>
     </div>
-   </div>
-   <div class="poster-card reveal">
-    <a href="assets/yanki-afis.pdf" class="poster-thumb" tabindex="-1" aria-hidden="true"><img src="assets/afis.webp" width="420" height="594" alt="" loading="lazy"></a>
-    <div><h3>Apartman girişine as</h3><p>QR kodlu A4 afiş. Yazdır, as; komşun telefonuyla okutup bu siteye gelsin.</p>
-     <div class="actions"><a class="btn primary" href="assets/yanki-afis.pdf" download><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg>Afişi indir</a><span class="hint">PDF · A4 · siyah beyaz da okunur</span></div></div>
-   </div>
   </div>
  </section>
  <aside class="limits">
@@ -280,10 +284,8 @@
 <details><summary>Çağrım 112’ye ya da resmî ekiplere gider mi?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Hayır. YANKI çağrıları otomatik olarak 112’ye veya resmî kurtarma ekiplerine iletmez. Şebeke varsa önce 112’yi ara.</p></details>
 <details><summary>Telefonumdaki SOS tuşundan farkı ne?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Telefonun SOS tuşu 112’yi arar veya acil durum kişilerine haber verir ve bunun için şebekeye ihtiyaç duyar. YANKI şebeke yokken yakındaki telefonlara ulaşır. Şebeke varsa önce SOS tuşunu kullan ya da 112’yi ara.</p></details>
 <details><summary>Çağrım ne kadar uzağa ulaşır?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sabit bir menzil veya iletim garantisi yok. Mesafe cihazlara, aradaki engellere ve yakında YANKI kullanan kişilere bağlıdır. Çağrı telefondan telefona en fazla altı atlama ilerler. Uygulamadaki Tatbikat, senin çevrende kaç telefona ulaştığını gösterir.</p></details>
-<details><summary>Bilgilerimi kim görebilir?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sohbetlerini yalnızca yazıştığın kişi okur. Yardım çağrını ise menzildeki herkes görür, çünkü herkesin yardım edebilmesi gerekir. Ayrıntılar <a href="guvenlik.html">güvenlik sayfasında</a>.</p></details>
 <details><summary>iPhone’da kullanabilir miyim?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Şu anda YANKI yalnızca Android 8 ve üzeri sürümler için kullanılabilir.</p></details>
 <details><summary>Konumum internet olmadan bulunabilir mi?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Telefon, uydulardan konum bilgisi alabilir. Kapalı alanda veya enkaz altında doğruluk düşebilir, konum hiç alınamayabilir. Çevrimdışı harita için bölgenin harita paketini önceden indirmelisin.</p></details>
-<details><summary>Sitedeki deneme gerçek bir çağrı gönderir mi?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Hayır. Bu sayfadaki ağ, kişiler ve çağrılar birer örnektir. Deneme Bluetooth kullanmaz, konumunu istemez ve kimseye bildirim göndermez.</p></details>
 <details><summary>APK dosyasını nereden indirebilirim?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yalnızca <a href="https://github.com/boragorkemsel/YANKI/releases/latest">YANKI’nın resmî GitHub sürümleri</a> üzerinden indir. İnternetin yoksa tanıdığın biri uygulamayı kendi telefonundan “YANKI’yi paylaş” ile gönderebilir; tanımadığın birinden gelen dosyayı kurma. Kurulumdan sonra tarayıcına verdiğin “bu kaynaktan yükleme” iznini kapatabilirsin.</p></details></div>
  </section>
  <section class="install" id="indir">
