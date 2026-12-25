@@ -2,6 +2,20 @@
 
 Her sürümde neyin değiştiği burada kısaca yazar. Kurulum dosyası için [Releases](https://github.com/boragorkemsel/YANKI/releases) bölümüne bak.
 
+## v0.9.42
+
+- ÖNEMLİ: Kalabalıkta yeni yardım çağrılarının aktarılmadan kaybolmasına yol açabilen bir hatayı düzelttim. Yakınlarınla birlikte güncelle, aradaki telefonlarda da bu sürüm olmalı
+- Yardım düğmesini basılı tuttuktan sonra 20 saniye ekrana dokunmazsan çağrı konumunla birlikte kendiliğinden gidiyor. Vazgeçmek için ekrana dokunman yeterli
+- Yakının yardım isterse telefonun sessizde olsa bile alarm çalıyor
+- Duyduğun yardım çağrıları bir gün listede kalıyor, son sinyalin ne zaman geldiği yazıyor
+- Ulaşmayan mesajlar 24 saat bekliyor, kişi yakına gelince gidiyor
+- Sohbetteki fotoğraflar ve ses kayıtları uygulama kapanınca kaybolmuyor. Mesaja uzun basınca kopyala, tekrar gönder, kaydet ve sil çıkıyor
+- Yeni "Bağlantı" sayfası: ağ çalışmıyorsa nedenini gösteriyor, tek dokunuşla düzeltiyorsun
+- Bildirimden ve uygulama simgesine uzun basarak hızlıca "Yardım çağır" ve "Güvendeyim" diyebiliyorsun
+- Ana sayfa, kişiler, harita, arama ekranı ve ayarlar sadeleşti. Küçük telefonda, yan çevirince ve büyük yazıda düğmeler ekrandan taşmıyor
+- Kopan bağlantı daha hızlı geri geliyor, boştayken pil daha az gidiyor
+- Geri hareketinin uygulamadan çıkarması, aramanın kendiliğinden kapanması ve fotoğrafların yan görünmesi gibi birçok hatayı düzelttim
+
 ## v0.9.41
 
 - ÖNEMLİ: Yardım çağrısının telefondan telefona atlayarak uzağa gitmesini engelleyen bir hatayı buldum ve düzelttim. Önceki sürümlerde çağrı sadece yakındaki telefonlara ulaşıyordu. Yakınlarınla birlikte güncelle, aradaki telefonlarda da bu sürüm olmalı
