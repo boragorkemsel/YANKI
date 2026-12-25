@@ -20,7 +20,7 @@ Büyük bir depremde baz istasyonları ve internet çoğu zaman ilk saatlerde ç
 
 ## Ne yapar?
 
-**Yardım çağrısı.** Yardım düğmesini basılı tutarsan çevrendeki YANKI kullanıcılarına ve kayıtlı yakınlarına durumun ve konumunla birlikte haber gider. Çağrı, aradaki telefonlar üzerinden en fazla 6 atlama ilerleyebilir, böylece menzil tek telefonun menzilinden daha uzağa ulaşır.
+**Yardım çağrısı.** Yardım düğmesini basılı tutarsan çevrendeki YANKI kullanıcılarına ve kayıtlı yakınlarına durumun ve konumunla birlikte haber gider. Düğmeden sonra 20 saniye ekrana dokunmazsan çağrı kendiliğinden gönderilir. Çağrı, aradaki telefonlar üzerinden en fazla 6 atlama ilerleyebilir, böylece menzil tek telefonun menzilinden daha uzağa ulaşır.
 
 **Şifreli mesajlaşma.** Bağlandığın kişilerle yazışırsın. Mesajlar uçtan uca şifrelidir, aradaki telefonlar içeriği okuyamaz. Fotoğraf ve ses kaydı da gönderebilirsin.
 
