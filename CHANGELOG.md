@@ -2,6 +2,15 @@
 
 Her sürümde neyin değiştiği burada kısaca yazar. Kurulum dosyası için [Releases](https://github.com/boragorkemsel/YANKI/releases) bölümüne bak.
 
+## v0.9.41
+
+- ÖNEMLİ: Yardım çağrısının telefondan telefona atlayarak uzağa gitmesini engelleyen bir hatayı buldum ve düzelttim. Önceki sürümlerde çağrı sadece yakındaki telefonlara ulaşıyordu. Yakınlarınla birlikte güncelle, aradaki telefonlarda da bu sürüm olmalı
+- Tatbikat: "Tatbikatı başlat"a basınca çağrının kaç telefona, kaç atlamayla ulaştığını görüyorsun. Kimsede alarm çalmıyor, SMS gitmiyor
+- YANKI'yi paylaş: uygulamayı internet olmadan yanındaki telefona gönderebiliyorsun (Quick Share veya Bluetooth)
+- Buluşma noktası: ailenle bir yer seçiyorsunuz, herkesin telefonuna kaydoluyor ve internetsiz yol gösteriyor
+- Sağlık kartı: kan grubu, alerji, ilaç ve özel durumunu yazıyorsun. İstersen yardım çağrına ekleniyor, istemezsen sadece sende kalıyor
+- Afetle ilgisi olmayan şeyleri kaldırdım: görüntülü arama, PDF / belge / video / müzik gönderme, sohbet arama ve elle harita dosyası ekleme. Fotoğraf çekme, galeriden fotoğraf, ses kaydı ve sesli arama duruyor
+
 ## v0.9.40
 
 - Kayıp ilanındaki fotoğraf artık büyütünce bozulmuyor. İlanla birlikte fotoğrafın büyük hali de yakınlarına gidiyor, tam ekranda net görünüyor. Büyük hali henüz gelmediyse ya da eski sürümden geldiyse ekranda küçük önizleme olduğu yazıyor
