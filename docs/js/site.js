@@ -2,13 +2,14 @@
   'use strict';
   const $ = (q, parent=document) => parent.querySelector(q);
   const $$ = (q, parent=document) => Array.from(parent.querySelectorAll(q));
+  const en=document.documentElement.lang==='en',L=(tr,e)=>en?e:tr;
   const icon = name => '<svg class="icon '+name+'" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
   const header=$('#topbar'), menu=$('#menu'), motion=$('#motion');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const notify=()=>document.dispatchEvent(new Event('motionchange'));
   function setMotion(stop) {
     document.documentElement.classList.toggle('stopped',stop);
-    motion.setAttribute('aria-label',stop?'Animasyonları oynat':'Animasyonları duraklat');
+    motion.setAttribute('aria-label',stop?L('Animasyonları oynat','Play animations'):L('Animasyonları duraklat','Pause animations'));
     motion.title=motion.getAttribute('aria-label');
     notify();
   }
@@ -18,7 +19,7 @@
   function toggleMenu(open){
     header.classList.toggle('open',open);
     menu.setAttribute('aria-expanded',String(open));
-    menu.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');
+    menu.setAttribute('aria-label',open?L('Menüyü kapat','Close menu'):L('Menüyü aç','Open menu'));
   }
   menu.addEventListener('click',()=>toggleMenu(!header.classList.contains('open')));
   document.addEventListener('click',e=>{
@@ -72,7 +73,14 @@
   }
   // Features remain readable next to their matching example, also on touch screens.
   const screens=$$('.screen'),features=$$('.feature button');
+  const groups=$$('.groups button'),blocks=$$('.feature-group');
+  const groupOf=i=>blocks.findIndex(b=>b.contains(features[i]));
+  function openGroup(g){
+    groups.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===g)));
+    blocks.forEach((b,i)=>b.hidden=i!==g);
+  }
   features.forEach((button,i)=>button.addEventListener('click',()=>{
+    openGroup(groupOf(i));
     const wasExpanded=button.getAttribute('aria-expanded')==='true';
     features.forEach((b,j)=>{
       const active=i===j && !wasExpanded;
@@ -85,6 +93,10 @@
   const slideLabel=$('#screen-name');
   features.forEach((button,i)=>button.addEventListener('click',()=>{
     slide=i;slideLabel.textContent=button.textContent;
+  }));
+  groups.forEach((b,g)=>b.addEventListener('click',()=>{
+    const first=features.findIndex((_,i)=>groupOf(i)===g);
+    if(blocks[g].hidden){features[first].setAttribute('aria-expanded','false');features[first].click()}
   }));
   const advance=delta=>features[(slide+delta+features.length)%features.length].click();
   $('#screen-prev').addEventListener('click',()=>advance(-1));
@@ -104,12 +116,12 @@
   }
   // Local samples only. No permissions, device data or remote map service.
   const samples=[
-    {name:'Ayşe',text:'Enkaz altındayım',meters:120,time:4,x:32,y:30,status:0,priority:0},
-    {name:'Mehmet',text:'Yaralıyım',meters:38,time:1,x:63,y:49,status:0,priority:1},
-    {name:'Zeynep',text:'Mahsur kaldım',meters:310,time:9,x:23,y:66,status:1,priority:2}
+    {name:'Ayşe',text:L('Enkaz altındayım','Under rubble'),meters:120,time:4,x:32,y:30,status:0,priority:0},
+    {name:'Mehmet',text:L('Yaralıyım','Injured'),meters:38,time:1,x:63,y:49,status:0,priority:1},
+    {name:'Zeynep',text:L('Mahsur kaldım','Trapped'),meters:310,time:9,x:23,y:66,status:1,priority:2}
   ];
   let calls,selected,sort;
-  const labels=['Bekliyor','Yolda','Ulaşıldı'];
+  const labels=en?['Waiting','On the way','Reached']:['Bekliyor','Yolda','Ulaşıldı'];
   const change=$('#change');
   const sorts=$$('.sort button');
   const list=$('#call-list'), pins=$('.pins');
@@ -120,7 +132,7 @@
     });
     const call=calls[selected];
     $('#selected').textContent=call.name+' · '+labels[call.status];
-    change.textContent=['Yoldayım','Ulaştım','Yeniden aç'][call.status];
+    change.textContent=(en?['I’m on my way','I’m here','Reopen']:['Yoldayım','Ulaştım','Yeniden aç'])[call.status];
   }
   function render(){
     sorts.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===sort)));
@@ -135,12 +147,12 @@
       const c=calls[i],state=labels[c.status];
       const row=document.createElement('button'),pin=document.createElement('button');
       row.className='case';pin.className='pin-button';
-      row.innerHTML='<span class="person">'+c.name[0]+'</span><span><b>'+c.name+'</b><small>'+c.text+'</small></span><span class="numbers">'+c.meters+' m<small>'+c.time+' dk önce</small></span>';
+      row.innerHTML='<span class="person">'+c.name[0]+'</span><span><b>'+c.name+'</b><small>'+c.text+'</small></span><span class="numbers">'+c.meters+' m<small>'+c.time+L(' dk önce',' min ago')+'</small></span>';
       pin.style.left=c.x+'%';pin.style.top=c.y+'%';
       pin.innerHTML=icon(['sos','arrow','check'][c.status])+'<span>'+c.name+' · '+state+'</span>';
       for(const el of [row,pin]){
         el.dataset.id=i;el.dataset.status=c.status;
-        el.setAttribute('aria-label',[c.name,c.text,state,c.meters+' metre',c.time+' dakika önce'].join(', '));
+        el.setAttribute('aria-label',[c.name,c.text,state,c.meters+L(' metre',' metres'),c.time+L(' dakika önce',' minutes ago')].join(', '));
         el.addEventListener('click',()=>choose(i));
       }
       list.append(row);pins.append(pin);
@@ -165,12 +177,12 @@
       const apk=data.assets?.find(a=>/\.apk$/i.test(a.name) &&
         /^https:\/\/github\.com\/boragorkemsel\/YANKI\/releases\/download\//i.test(a.browser_download_url));
       const info=[data.tag_name];
-      if(data.published_at)info.push(new Date(data.published_at).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}));
+      if(data.published_at)info.push(new Date(data.published_at).toLocaleDateString(L('tr-TR','en-GB'),{day:'numeric',month:'long',year:'numeric'}));
       if(apk){
         $$('.apk').forEach(a=>a.href=apk.browser_download_url);
-        if(apk.size)info.push((apk.size/1048576).toLocaleString('tr-TR',{maximumFractionDigits:1})+' MB');
+        if(apk.size)info.push((apk.size/1048576).toLocaleString(L('tr-TR','en-GB'),{maximumFractionDigits:1})+' MB');
       }
-      if(data.tag_name)$('#version').textContent='Son sürüm '+info.filter(Boolean).join(' · ');
+      if(data.tag_name)$('#version').textContent=L('Son sürüm ','Latest version ')+info.filter(Boolean).join(' · ');
     } catch { /* Offline, rate limited or no published release. */ }
     finally{clearTimeout(timer)}
   }

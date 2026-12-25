@@ -10,16 +10,22 @@
   <meta property="og:description" content="Afet anında internet olmadan çalışan acil yardım ağı.">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://boragorkemsel.github.io/YANKI/">
+  <meta property="og:image" content="https://boragorkemsel.github.io/YANKI/assets/poster.jpg">
+  <link rel="alternate" hreflang="tr" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preload" as="image" href="assets/gece.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/extra.css">
   <script src="js/site.js" defer></script>
   <script src="js/network.js" defer></script>
   <script src="js/district.js" defer></script>
   <script src="js/city.js" defer></script>
+  <script src="js/reach.js" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -57,6 +63,13 @@
     <symbol id="i-user" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0"/></symbol>
     <symbol id="i-gps" viewBox="0 0 24 24"><path d="M12 1v4m0 14v4M1 12h4m14 0h4M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-6a2 2 0 1 0 0-4 2 2 0 1 0 0 4"/></symbol>
     <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 14V4a1.7 1.7 0 0 1 3.4 0v7-3a1.6 1.6 0 0 1 3.2 0v3-1a1.6 1.6 0 0 1 3.2 0v2a1.6 1.6 0 0 1 3.2 0v4a6 6 0 0 1-6 6H12q-3 0-5-3l-4-6q0-3 3-1Z"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 12 18.4 5.6M12 21a9 9 0 1 1 9-9M12 17a5 5 0 1 1 5-5M12 12v.1"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></symbol>
+    <symbol id="i-find" viewBox="0 0 24 24"><path d="M11 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-6 8a6 6 0 0 1 9-5.2M17.5 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm2.2-.8L22 21.5"/></symbol>
+    <symbol id="i-drill" viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-4a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-15v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7.5 9 7.5M5.5 9.5V20h13V9.5M12 20v-5.5"/></symbol>
+    <symbol id="i-med" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 8v8m-4-4h8"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm11.5-6.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0 13a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM8.2 10.8l7.1-4m-7.1 6.4 7.1 4"/></symbol>
 <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor" stroke="none"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol><symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M.8 18.8a11.2 11.2 0 0 1 22.4 0ZM6.7 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm10.6 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/><path d="m5 4 3 5m11-5-3 5" stroke-width="1.4"/></symbol>
 </defs></svg>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -67,11 +80,11 @@
    <a href="#nasil">Nasıl çalışır?</a>
    <a href="#ozellikler">Özellikler</a>
    <a href="#ekip">Kurtarma ekibi</a>
+   <a href="#mahalle">Mahallen</a>
    <a href="#sss">SSS</a>
-   <a href="https://github.com/boragorkemsel/YANKI" class="small-git"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></a>
   </nav>
   <div class="tools">
-   <a href="https://github.com/boragorkemsel/YANKI" class="git" aria-label="GitHub projesi"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></a>
+   <a href="en/" class="lang" lang="en" hreflang="en" aria-label="English version">EN</a>
    <a href="#indir" class="btn compact"><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg><span>İndir</span></a>
    <button id="menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
@@ -121,17 +134,17 @@
      </div>
      <canvas id="city" width="900" height="640" role="img" aria-label="Örnek mahallede bir çağrı beş ara telefon üzerinden bir yardımcıya ulaşıyor. Yanıt aynı telefonlar üzerinden geri dönüyor."></canvas>
      <div class="sim-bottom">
-      <button class="hold" id="hold" type="button" aria-label="Simülasyonu denemek için bir buçuk saniye basılı tut" aria-describedby="simulation-warning">
+      <button class="hold" id="hold" type="button" aria-label="Simülasyonu denemek için 1,3 saniye basılı tut" aria-describedby="simulation-warning">
        <svg viewBox="0 0 64 64" aria-hidden="true"><circle pathLength="100" r="30" cx="32" cy="32"/></svg><svg class="icon sos" aria-hidden="true"><use href="#i-sos"/></svg>
       </button>
-      <div><b id="tryText" role="status">1,5 sn basılı tut ve dene</b><small id="simulation-warning">Deneme gerçek çağrı göndermez.</small></div>
+      <div><b id="tryText" role="status">1,3 sn basılı tut ve dene</b><small id="simulation-warning">Deneme gerçek çağrı göndermez.</small></div>
       <button id="auto" aria-label="Simülasyonu oynat" title="Oynat"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
      </div>
     </div>
     <div class="scene-nav"><button id="prev" aria-label="Önceki adım"><svg class="icon left" aria-hidden="true"><use href="#i-left"/></svg></button><div id="progress"></div><button id="next" aria-label="Sonraki adım"><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></button></div>
    </div>
    <div class="steps"><article class="step" id="adim-1"><span class="step-num">01 / 05</span><h3>Şebeke kesildiğinde</h3><p>Baz istasyonuna erişemediğini düşün. Bluetooth ve Wi-Fi açıkken yakınındaki YANKI kullanıcılarıyla iletişim kurabilirsin.</p></article>
-<article class="step" id="adim-2"><span class="step-num">02 / 05</span><h3>Yardım çağrısı oluştur</h3><p>Uygulamada yardım düğmesini 1,5 saniye basılı tut. Durumunu seç, istersen kısa bir not ekle ve gönder.</p></article>
+<article class="step" id="adim-2"><span class="step-num">02 / 05</span><h3>Yardım çağrısı oluştur</h3><p>Uygulamada yardım düğmesini 1,3 saniye basılı tut. Durumunu seç, istersen kısa bir not ekle ve gönder.</p></article>
 <article class="step" id="adim-3"><span class="step-num">03 / 05</span><h3>Telefonlar birbirini bulur</h3><p>Yakındaki YANKI telefonları Bluetooth ve Wi-Fi ile birbirine bağlanır. Her telefon ağın bir parçası olur.</p></article>
 <article class="step" id="adim-4"><span class="step-num">04 / 05</span><h3>Çağrı mahalleye yayılır</h3><p>Çağrın ve varsa konumun, bağlı telefonlar üzerinden altı atlamaya kadar ilerleyebilir.</p></article>
 <article class="step" id="adim-5"><span class="step-num">05 / 05</span><h3>Yanıt sana döner</h3><p>Birisi “Yoldayım” dediğinde yanıtı aynı ağ üzerinden geri gelebilir. Ekranda kaç kişinin yola çıktığını görürsün.</p></article></div>
@@ -145,12 +158,21 @@
    <div class="feature-copy">
     <div class="label"><svg class="icon layers" aria-hidden="true"><use href="#i-layers"/></svg> Özellikler</div>
     <h2>Bağlantı kopsa da<br><em>iletişim sürsün.</em></h2>
-    <div id="feature-list"><div class="feature"><h3><button aria-expanded="true" aria-controls="f0" data-f="0"><svg class="icon chat" aria-hidden="true"><use href="#i-chat"/></svg>Şifreli sohbet<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f0" >Mesaj, fotoğraf, dosya ve sesli mesajları internet olmadan yakındaki kişilerle paylaş.</p></div>
+<div class="groups" role="group" aria-label="Özellik grupları"><button type="button" aria-pressed="true">Haberleş</button><button type="button" aria-pressed="false">Bul</button><button type="button" aria-pressed="false">Hazırlan</button></div>
+    <div id="feature-list"><div class="feature-group" data-group="0"><div class="feature"><h3><button aria-expanded="true" aria-controls="f0" data-f="0"><svg class="icon chat" aria-hidden="true"><use href="#i-chat"/></svg>Şifreli sohbet<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f0" >Mesaj, fotoğraf ve ses kaydını internet olmadan yakındaki kişilerle paylaş. Aradaki telefonlar okuyamaz.</p></div>
 <div class="feature"><h3><button aria-expanded="false" aria-controls="f1" data-f="1"><svg class="icon mic" aria-hidden="true"><use href="#i-mic"/></svg>Telsiz<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f1" hidden>Basılı tutarak konuş. Ses kaydını göndermeden önce dinle ve bağlı kişilere ilet.</p></div>
-<div class="feature"><h3><button aria-expanded="false" aria-controls="f2" data-f="2"><svg class="icon map" aria-hidden="true"><use href="#i-map"/></svg>Çevrimdışı harita<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f2" hidden>Harita paketini önceden indir. İnternet kesildiğinde de konumu bilinen çağrıları haritada gör.</p></div>
+<div class="feature"><h3><button aria-expanded="false" aria-controls="f2" data-f="2"><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg>Güvendeyim<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f2" hidden>Tek dokunuşla iyi olduğunu bildir. Menzildekiler hemen, kayıtlı yakınların ağda görününce öğrenir.</p></div>
 <div class="feature"><h3><button aria-expanded="false" aria-controls="f3" data-f="3"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg>Canlı konum<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f3" hidden>Konumunu kayıtlı yakınlarınla paylaş. Paylaşımı istediğin an durdur.</p></div>
-<div class="feature"><h3><button aria-expanded="false" aria-controls="f4" data-f="4"><svg class="icon sms" aria-hidden="true"><use href="#i-sms"/></svg>Yardım SMS’i<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f4" hidden>Telefon şebekesi varsa kayıtlı yakınlarına SMS de gönderebilirsin. Bu özellik isteğe bağlıdır.</p></div>
-<div class="feature"><h3><button aria-expanded="false" aria-controls="f5" data-f="5"><svg class="icon type" aria-hidden="true"><use href="#i-type"/></svg>Basit mod<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f5" hidden>Daha büyük yazılar ve daha az düğmeyle temel işlemlere kolayca ulaş.</p></div></div>
+<div class="feature"><h3><button aria-expanded="false" aria-controls="f4" data-f="4"><svg class="icon sms" aria-hidden="true"><use href="#i-sms"/></svg>Yardım SMS’i<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f4" hidden>Telefon şebekesi varsa kayıtlı yakınlarına SMS de gönderebilirsin. Bu özellik isteğe bağlıdır.</p></div></div>
+<div class="feature-group" data-group="1" hidden><div class="feature"><h3><button aria-expanded="false" aria-controls="f5" data-f="5"><svg class="icon map" aria-hidden="true"><use href="#i-map"/></svg>Çevrimdışı harita<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f5" hidden>İlinin haritasını önceden indir. İnternet kesildiğinde sokakları, hastaneleri ve konumu bilinen çağrıları gör.</p></div>
+<div class="feature"><h3><button aria-expanded="false" aria-controls="f6" data-f="6"><svg class="icon radar" aria-hidden="true"><use href="#i-radar"/></svg>Sıcak-soğuk bulma<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f6" hidden>Yardım isteyen telefonun Bluetooth sinyaline göre yürü. Yaklaştıkça gösterge ısınır.</p></div>
+<div class="feature"><h3><button aria-expanded="false" aria-controls="f7" data-f="7"><svg class="icon grid" aria-hidden="true"><use href="#i-grid"/></svg>Arama haritası<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f7" hidden>Aranan yerleri, ses gelen noktaları ve tehlikeleri işaretle. Aynı yere iki kez bakılmasın.</p></div>
+<div class="feature"><h3><button aria-expanded="false" aria-controls="f8" data-f="8"><svg class="icon find" aria-hidden="true"><use href="#i-find"/></svg>Kayıp ilanı<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f8" hidden>Fotoğraf ve son görüldüğü yerle ilan ver. İlan bağlandığın kişilere, onlardan da çevrelerine yayılır.</p></div></div>
+<div class="feature-group" data-group="2" hidden><div class="feature"><h3><button aria-expanded="false" aria-controls="f9" data-f="9"><svg class="icon drill" aria-hidden="true"><use href="#i-drill"/></svg>Tatbikat<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f9" hidden>Çağrının kaç telefona, kaç atlamayla ulaştığını dene. Kimsede alarm çalmaz, SMS gitmez.</p></div>
+<div class="feature"><h3><button aria-expanded="false" aria-controls="f10" data-f="10"><svg class="icon home" aria-hidden="true"><use href="#i-home"/></svg>Buluşma noktası<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f10" hidden>Ailenle bir yer seçin. Herkesin telefonunda kayıtlı kalır ve internet yokken yol gösterir.</p></div>
+<div class="feature"><h3><button aria-expanded="false" aria-controls="f11" data-f="11"><svg class="icon med" aria-hidden="true"><use href="#i-med"/></svg>Sağlık kartı<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f11" hidden>Kan grubunu, ilaçlarını ve alerjilerini yaz. İstersen yardım çağrına eklenir, istemezsen yalnızca sende kalır.</p></div>
+<div class="feature"><h3><button aria-expanded="false" aria-controls="f12" data-f="12"><svg class="icon share" aria-hidden="true"><use href="#i-share"/></svg>YANKI’yi paylaş<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f12" hidden>Uygulamayı yanındaki telefona internet olmadan gönder.</p></div>
+<div class="feature"><h3><button aria-expanded="false" aria-controls="f13" data-f="13"><svg class="icon type" aria-hidden="true"><use href="#i-type"/></svg>Basit mod<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><p id="f13" hidden>Daha büyük yazılar ve daha az düğmeyle temel işlemlere kolayca ulaş.</p></div></div></div>
    </div>
    <div class="showcase">
     <div class="orbits" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -173,9 +195,17 @@
         <div class="bars"></div>
         <div class="radio-btn"><svg class="icon mic" aria-hidden="true"><use href="#i-mic"/></svg></div><b>Bas ve konuş</b>
        </div>
-       <div class="screen"><h4>Harita</h4><div class="mini-map"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg></div><div class="map-label"><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg> Harita indirildi</div></div>
+       <div class="screen"><h4>Güvendeyim</h4><div class="round ok"><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg></div><b>Bildirildi</b><small>Menzildeki 4 telefona ulaştı</small><div class="ticks"><span>Deniz <svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg></span><span>Elif <svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wait">Baba <i>bekliyor</i></span></div></div>
        <div class="screen"><h4>Canlı konum</h4><div class="mini-map live"><svg class="icon gps" aria-hidden="true"><use href="#i-gps"/></svg></div><div class="map-label"><svg class="icon signal" aria-hidden="true"><use href="#i-signal"/></svg> Paylaşım açık</div><div class="stop">Paylaşımı durdur</div></div>
        <div class="screen"><h4>Yardım SMS’i</h4><div class="sms-icon"><svg class="icon sms" aria-hidden="true"><use href="#i-sms"/></svg></div><div class="subject">Kayıtlı yakınlarım</div><p class="message">Yardıma ihtiyacım var. Son konumumu paylaşıyorum.</p><small>Şebeke bağlantısı gerekli</small></div>
+       <div class="screen"><h4>Harita</h4><div class="mini-map"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg></div><div class="map-label"><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg> Harita indirildi</div></div>
+       <div class="screen"><h4>Sıcak-soğuk</h4><div class="gauge"><i></i><i></i><i></i><b>Sıcak</b><small>yaklaşık 8 m</small></div><div class="map-label hot"><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg> Bu yönde devam et</div><small>Ayşe · Enkaz altında</small></div>
+       <div class="screen"><h4>Arama haritası</h4><div class="cells"><i class="done"></i><i class="done"></i><i class="done"></i><i class=""></i><i class=""></i><i class=""></i><i class="done"></i><i class="done"></i><i class="sound"></i><i class="done"></i><i class=""></i><i class=""></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class=""></i><i class=""></i><i class=""></i><i class="done"></i><i class="done"></i><i class="danger"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="done"></i><i class="done"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="keys"><span class="done">Arandı</span><span class="sound">Ses var</span><span class="danger">Tehlike</span></div></div>
+       <div class="screen"><h4>Kayıp kişi</h4><div class="lost"><span class="face"><svg class="icon user" aria-hidden="true"><use href="#i-user"/></svg></span><div><b>Emine · 71</b><small>Mavi hırka, gözlüklü</small></div></div><div class="seen"><small>En son görüldüğü yer</small>Fırının önü, 08:20</div><div class="seen good"><small>Kerem · 12 dk önce</small>Parkta gördüm, iyi görünüyordu.</div><div class="stop">Gördüm</div></div>
+       <div class="screen"><h4>Tatbikat</h4><div class="count">12<small>telefon çağrını alırdı</small></div><div class="trio"><span><b>4</b>atlama</span><span><b>9</b>aktarmayla</span><span><b>1,8 sn</b>son cevap</span></div><div class="ticks"><span>Deniz <i>doğrudan</i></span><span>Elif <i>2 atlama</i></span><span>Kerem <i>4 atlama</i></span></div></div>
+       <div class="screen"><h4>Buluşma noktası</h4><div class="mini-map meet"><svg class="icon home" aria-hidden="true"><use href="#i-home"/></svg></div><div class="where"><b>Kültür Parkı, ana giriş</b><small>450 m · kuzeydoğu yönünde</small></div><div class="map-label"><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg> 4 yakınında kayıtlı</div></div>
+       <div class="screen"><h4>Sağlık kartı</h4><div class="card-list"><span><small>Kan grubu</small>A Rh+</span><span><small>Alerji</small>Penisilin</span><span><small>İlaç</small>İnsülin</span><span><small>Özel durum</small>Diyabet</span></div><div class="switch"><span>Yardım çağrıma ekle</span><i></i></div></div>
+       <div class="screen"><h4>YANKI’yi paylaş</h4><div class="pair"><svg class="icon phone" aria-hidden="true"><use href="#i-phone"/></svg><span><i></i><i></i><i></i></span><svg class="icon phone" aria-hidden="true"><use href="#i-phone"/></svg></div><b>İnternetsiz gönderiliyor</b><small>Quick Share veya Bluetooth</small><div class="stop">Gönder</div></div>
        <div class="screen"><h4>Basit mod</h4><div class="big-sos"><svg class="icon sos" aria-hidden="true"><use href="#i-sos"/></svg>YARDIM</div><div class="simple"><svg class="icon chat" aria-hidden="true"><use href="#i-chat"/></svg> Sohbet</div><div class="simple"><svg class="icon map" aria-hidden="true"><use href="#i-map"/></svg> Harita</div></div>
       </div>
       <div class="app-nav"><svg class="icon sos" aria-hidden="true"><use href="#i-sos"/></svg><svg class="icon map" aria-hidden="true"><use href="#i-map"/></svg><svg class="icon chat" aria-hidden="true"><use href="#i-chat"/></svg><svg class="icon user" aria-hidden="true"><use href="#i-user"/></svg></div>
@@ -211,6 +241,33 @@
   </div>
   <p class="support-note">“Yoldayım” ve “Ulaştım” işaretleri ağdaki diğer kişilere bilgi verir. Ulaşılan çağrı silinmez. Kişi yayına devam ederse çağrı tekrar açık görünür.</p>
  </section>
+ <section class="reach section" id="mahalle" aria-labelledby="reach-title">
+  <div class="wrap">
+   <div class="section-head reveal">
+    <div><div class="label"><svg class="icon phone" aria-hidden="true"><use href="#i-phone"/></svg> Mahallen</div><h2 id="reach-title">Komşun kurarsa<br><em>sesin uzağa gider.</em></h2></div>
+    <p>Çubuğu kaydır, mahallende kaç kişi YANKI kurarsa çağrının nereye kadar gittiğini gör.</p>
+   </div>
+   <div class="reach-grid">
+    <div class="reach-map"><canvas id="reach" role="img" aria-label="Örnek mahallede çağrının ulaştığı telefonlar"></canvas><span class="reach-tag"><svg class="icon hand" aria-hidden="true"><use href="#i-hand"/></svg> Yerini değiştirmek için dokun</span></div>
+    <div class="reach-side">
+     <label for="share-range">Her 100 kişiden <output id="share-out" for="share-range">4</output> kişide YANKI var</label>
+     <input id="share-range" type="range" min="1" max="40" value="4" step="1">
+     <div class="range-ends" aria-hidden="true"><span>1 kişi</span><span>40 kişi</span></div>
+     <div class="reach-numbers" role="status" aria-live="polite">
+      <div><b id="reach-count">0</b><span>telefon çağrını alır</span></div>
+      <div><b id="reach-far">0 m</b><span>en uzaktaki telefon</span></div>
+     </div>
+     <p id="reach-word"></p>
+     <small>Basitleştirilmiş örnek: 600 × 420 metrede 2.000 kişi, iki telefon arası 40 metre, en fazla 6 atlama. Gerçek menzil binalara, telefonlara ve kalabalığa göre değişir.</small>
+    </div>
+   </div>
+   <div class="poster-card reveal">
+    <a href="assets/yanki-afis.pdf" class="poster-thumb" tabindex="-1" aria-hidden="true"><img src="assets/afis.webp" width="420" height="594" alt="" loading="lazy"></a>
+    <div><h3>Apartman girişine as</h3><p>QR kodlu A4 afiş. Yazdır, as; komşun telefonuyla okutup bu siteye gelsin.</p>
+     <div class="actions"><a class="btn primary" href="assets/yanki-afis.pdf" download><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg>Afişi indir</a><span class="hint">PDF · A4 · siyah beyaz da okunur</span></div></div>
+   </div>
+  </div>
+ </section>
  <aside class="limits">
   <div class="wrap">
    <div><svg class="icon warn" aria-hidden="true"><use href="#i-warn"/></svg><div><h2>Şebeke varsa önce 112’yi ara.</h2><p>YANKI, 112’nin yerini tutmaz ve resmî ekiplere otomatik bildirim göndermez.</p></div></div>
@@ -221,11 +278,13 @@
   <div><div class="label"><svg class="icon chat" aria-hidden="true"><use href="#i-chat"/></svg> SSS</div><h2>Sık sorulan<br><em>sorular.</em></h2></div>
   <div class="questions"><details><summary>İnternet bağlantısı gerekli mi?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yakındaki YANKI telefonlarıyla bağlantı için mobil internet veya kablosuz ağ gerekmez. Bluetooth ve Wi-Fi açık olmalı, gerekli cihaz izinleri verilmelidir. Yardım SMS’i için telefon şebekesi gerekir.</p></details>
 <details><summary>Çağrım 112’ye ya da resmî ekiplere gider mi?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Hayır. YANKI çağrıları otomatik olarak 112’ye veya resmî kurtarma ekiplerine iletmez. Şebeke varsa önce 112’yi ara.</p></details>
-<details><summary>Çağrım ne kadar uzağa ulaşır?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sabit bir menzil veya iletim garantisi yok. Mesafe cihazlara, aradaki engellere ve yakında YANKI kullanan kişilere bağlıdır. Altı atlama, çağrının en fazla altı kez aktarılması demektir.</p></details>
+<details><summary>Telefonumdaki SOS tuşundan farkı ne?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Telefonun SOS tuşu 112’yi arar veya acil durum kişilerine haber verir ve bunun için şebekeye ihtiyaç duyar. YANKI şebeke yokken yakındaki telefonlara ulaşır. Şebeke varsa önce SOS tuşunu kullan ya da 112’yi ara.</p></details>
+<details><summary>Çağrım ne kadar uzağa ulaşır?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sabit bir menzil veya iletim garantisi yok. Mesafe cihazlara, aradaki engellere ve yakında YANKI kullanan kişilere bağlıdır. Çağrı telefondan telefona en fazla altı atlama ilerler. Uygulamadaki Tatbikat, senin çevrende kaç telefona ulaştığını gösterir.</p></details>
+<details><summary>Bilgilerimi kim görebilir?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sohbetlerini yalnızca yazıştığın kişi okur. Yardım çağrını ise menzildeki herkes görür, çünkü herkesin yardım edebilmesi gerekir. Ayrıntılar <a href="guvenlik.html">güvenlik sayfasında</a>.</p></details>
 <details><summary>iPhone’da kullanabilir miyim?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Şu anda YANKI yalnızca Android 8 ve üzeri sürümler için kullanılabilir.</p></details>
 <details><summary>Konumum internet olmadan bulunabilir mi?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Telefon, uydulardan konum bilgisi alabilir. Kapalı alanda veya enkaz altında doğruluk düşebilir, konum hiç alınamayabilir. Çevrimdışı harita için bölgenin harita paketini önceden indirmelisin.</p></details>
 <details><summary>Sitedeki deneme gerçek bir çağrı gönderir mi?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Hayır. Bu sayfadaki ağ, kişiler ve çağrılar birer örnektir. Deneme Bluetooth kullanmaz, konumunu istemez ve kimseye bildirim göndermez.</p></details>
-<details><summary>APK dosyasını nereden indirebilirim?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yalnızca <a href="https://github.com/boragorkemsel/YANKI/releases/latest">YANKI’nın resmî GitHub sürümleri</a> üzerinden indir. Kurulumdan sonra tarayıcına verdiğin “bu kaynaktan yükleme” iznini kapatabilirsin.</p></details></div>
+<details><summary>APK dosyasını nereden indirebilirim?<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yalnızca <a href="https://github.com/boragorkemsel/YANKI/releases/latest">YANKI’nın resmî GitHub sürümleri</a> üzerinden indir. İnternetin yoksa tanıdığın biri uygulamayı kendi telefonundan “YANKI’yi paylaş” ile gönderebilir; tanımadığın birinden gelen dosyayı kurma. Kurulumdan sonra tarayıcına verdiğin “bu kaynaktan yükleme” iznini kapatabilirsin.</p></details></div>
  </section>
  <section class="install" id="indir">
   <div class="wrap">
@@ -233,7 +292,7 @@
     <div class="label"><svg class="icon android" aria-hidden="true"><use href="#i-android"/></svg> ANDROID 8 VE ÜZERİ</div>
     <h2>Afetten önce<br><em>YANKI’yı kur.</em></h2>
     <p id="version">Güncel APK dosyası GitHub’da.</p>
-    <div class="actions"><a class="btn primary apk" href="https://github.com/boragorkemsel/YANKI/releases/latest"><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg>APK’yı indir</a><a class="text-link" href="https://github.com/boragorkemsel/YANKI/blob/main/CHANGELOG.md">Sürüm notları <svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></a></div>
+    <div class="actions"><a class="btn primary apk" href="https://github.com/boragorkemsel/YANKI/releases/latest"><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg>APK’yı indir</a><a class="text-link" href="https://github.com/boragorkemsel/YANKI/releases/latest">Sürüm notları <svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></a></div>
    </div>
    <div class="app-mark" aria-hidden="true"><div class="orbits"><i></i><i></i><i></i><i></i></div><img src="assets/logo.png" width="180" height="180" alt=""></div>
    <details><summary>Android’e nasıl yüklenir? <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -243,7 +302,7 @@
   </div>
  </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#basla" aria-label="YANKI ana sayfa"><img src="assets/logo.png" alt="" width="43" height="43">YANKI</a><nav aria-label="Alt bağlantılar"><a href="https://github.com/boragorkemsel/YANKI">GitHub <svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></a><a href="https://github.com/boragorkemsel/YANKI/releases">Sürümler <svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></a><a href="#sss">SSS</a></nav><a href="#basla" class="back" aria-label="Sayfa başına dön"><svg class="icon up" aria-hidden="true"><use href="#i-up"/></svg></a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#basla" aria-label="YANKI ana sayfa"><img src="assets/logo.png" alt="" width="43" height="43">YANKI</a><nav aria-label="Alt bağlantılar"><a href="https://github.com/boragorkemsel/YANKI">GitHub <svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></a><a href="https://github.com/boragorkemsel/YANKI/releases">Sürümler <svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></a><a href="guvenlik.html">Güvenlik</a><a href="#sss">SSS</a></nav><a href="#basla" class="back" aria-label="Sayfa başına dön"><svg class="icon up" aria-hidden="true"><use href="#i-up"/></svg></a></div></footer>
 <dialog aria-label="YANKI tanıtım filmi" id="viewer">
  <div class="viewer-top"><strong>YANKI <span> / Tanıtım filmi</span></strong><button aria-label="Kapat" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></div>
  <video aria-describedby="film-description" controls playsinline preload="none" poster="assets/poster.jpg" aria-label="YANKI tanıtım videosu"><source src="assets/yanki-tanitim.mp4" type="video/mp4"></video>

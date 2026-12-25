@@ -7,7 +7,8 @@
   const steps=Array.from(document.querySelectorAll('.step')),pager=$('#progress');
   const prev=$('#prev'),next=$('#next'),hold=$('#hold'),auto=$('#auto'),hint=$('#tryText');
   const ring=$('.hold circle'),lights=[],tau=2*Math.PI;
-  const labels=['Şebeke yok','Yardım çağrısı','Telefonlar bağlanıyor','Çağrı iletiliyor','Yanıt dönüyor'];
+  const en=document.documentElement.lang==='en',L=(tr,e)=>en?e:tr;
+  const labels=en?['No network','Help call','Phones connecting','Call spreading','Reply on its way']:['Şebeke yok','Yardım çağrısı','Telefonlar bağlanıyor','Çağrı iletiliyor','Yanıt dönüyor'];
   // Seven devices, six hops. Use a separate acknowledgement on the return journey.
   const points=[[142,376],[250,436],[348,366],[448,316],[555,251],[654,331],[755,270]];
   const orange='#ff9445',red='#ff6350',mint='#58f1c1',blue='#9ec8ef';
@@ -15,7 +16,7 @@
   const durations=[1800,2000,2600,3500,3300];
   const dots=steps.map((s,i)=>{
     const b=document.createElement('button');
-    b.setAttribute('aria-label',(i+1)+'. adım, '+s.querySelector('h3').textContent);
+    b.setAttribute('aria-label',L((i+1)+'. adım, ','Step '+(i+1)+', ')+s.querySelector('h3').textContent);
     b.addEventListener('click',()=>go(i));pager.appendChild(b);return b;
   });
   let stage=-1,elapsed=0,time=0,running=false,mode='scroll',visible=false;
@@ -123,12 +124,12 @@
       box(-5,-15,10,2,1,'#e7f3ff');
       ctx.restore();
     });
-    label(142,scale<.56?226:250,stage===0?'Sen':reply===6?'Yanıt geldi':'Yardım',reply===6?mint:red);
-    if(stage>=3)label(743,scale<.56?132:158,stage===4?'Yoldayım':sent===6?'Çağrı ulaştı':'Yardımcı',stage===4?mint:orange);
+    label(142,scale<.56?226:250,stage===0?L('Sen','You'):reply===6?L('Yanıt geldi','Reply here'):L('Yardım','Help'),reply===6?mint:red);
+    if(stage>=3)label(743,scale<.56?132:158,stage===4?L('Yoldayım','On my way'):sent===6?L('Çağrı ulaştı','Call arrived'):L('Yardımcı','Helper'),stage===4?mint:orange);
     ctx.restore();
-    if(stage===2&&connected===6)status('7 telefon bağlı');
-    if(stage===3&&sent===6)status('6 aktarma tamamlandı');
-    if(stage===4&&reply===6)status('1 kişi yolda');
+    if(stage===2&&connected===6)status(L('7 telefon bağlı','7 phones linked'));
+    if(stage===3&&sent===6)status(L('6 atlama tamamlandı','6 hops done'));
+    if(stage===4&&reply===6)status(L('1 kişi yolda','1 person on the way'));
   }
   // While playing, show just the matching paragraph alongside the canvas.
   // Preserve each step's layout box, so the page never jumps on play or pause.
@@ -157,19 +158,20 @@
   }
   function playState(v){
     running=v;auto.classList.toggle('playing',v);
-    auto.title=v?'Duraklat':'Oynat';
-    auto.setAttribute('aria-label',v?'Simülasyonu duraklat':'Simülasyonu oynat');
+    auto.title=v?L('Duraklat','Pause'):L('Oynat','Play');
+    auto.setAttribute('aria-label',v?L('Simülasyonu duraklat','Pause the simulation'):L('Simülasyonu oynat','Play the simulation'));
   }
-  const prompt='1,5 sn basılı tut ve dene';
+  const HOLD=1300; // same as HOLD_MS in the app
+  const prompt=L('1,3 sn basılı tut ve dene','Hold for 1.3 s to try');
   function frame(now){
     const delta=last?Math.min(850,now-last):0;
     last=now;time+=delta;
     if(mode==='scroll'||running)elapsed+=delta;
-    if(holdStart)ring.style.strokeDashoffset=String(100*(1-clamp((now-holdStart)/1500)));
+    if(holdStart)ring.style.strokeDashoffset=String(100*(1-clamp((now-holdStart)/HOLD)));
     if(running&&elapsed>=durations[stage]){
       if(stage===4){
         playState(false);
-        hint.textContent='Deneme bitti · 1 kişi yolda';
+        hint.textContent=L('Deneme bitti · 1 kişi yolda','Demo done · 1 person on the way');
       }else select(stage+1);
     }
     if(!reduced()&&(mode==='scroll'||running)){
@@ -190,11 +192,11 @@
   function play(from){
     mode='manual';
     if(from!==undefined)select(from,true);
-    hint.textContent='Simülasyon oynatılıyor';
+    hint.textContent=L('Simülasyon oynatılıyor','Simulation playing');
     playState(true);alignCopy();sync();
   }
   function pause(){
-    mode='manual';playState(false);alignCopy();hint.textContent='Simülasyon duraklatıldı';
+    mode='manual';playState(false);alignCopy();hint.textContent=L('Simülasyon duraklatıldı','Simulation paused');
   }
   const small=matchMedia('(max-width:820px)');
   function centerY(){
@@ -227,11 +229,11 @@
   function begin(){
     if(holdStart)return;
     playState(false);holdStart=performance.now();
-    hint.textContent='Basılı tutmaya devam et…';sync();
+    hint.textContent=L('Basılı tutmaya devam et…','Keep holding…');sync();
     holdTimer=setTimeout(()=>{
       holdStart=0;ring.style.strokeDashoffset='100';
       play(1);
-    },1500);
+    },HOLD);
   }
   function end(){
     if(!holdStart)return;

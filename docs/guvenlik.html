@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>YANKI — Güvenlik ve gizlilik</title>
+  <meta name="description" content="YANKI’da neyin şifreli olduğu, neyi herkesin gördüğü ve bilgilerin ne kadar saklandığı.">
+  <meta name="theme-color" content="#070b11">
+  <link rel="alternate" hreflang="tr" href="guvenlik.html">
+  <link rel="alternate" hreflang="en" href="en/security.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/extra.css">
+  <link rel="stylesheet" href="css/page.css">
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="page-top"><div class="wrap navbar">
+ <a class="brand" href="./" aria-label="YANKI ana sayfa"><img src="assets/logo.png" alt="" width="43" height="43">YANKI</a>
+ <div class="tools"><a href="en/security.html" class="lang" lang="en" hreflang="en" aria-label="English version">EN</a><a href="./#indir" class="btn compact"><span>İndir</span></a></div>
+</div></header>
+<main id="icerik" class="page wrap">
+ <h1>Neyi kim görür?</h1>
+ <p class="lead">Sohbetlerini yalnızca yazıştığın kişi okur. Yardım çağrını ise herkes görür, çünkü sana en yakın kişinin yardım edebilmesi gerekir.</p>
+
+ <div class="split">
+  <section class="side closed" aria-labelledby="s1">
+   <h2 id="s1">Şifreli</h2>
+   <p>Aradaki telefonlar taşır ama okuyamaz.</p>
+   <dl>
+    <div><dt>Mesajlar, fotoğraflar, ses kayıtları</dt><dd>Yalnızca gönderdiğin kişi</dd></div>
+    <div><dt>Sesli arama ve telsiz</dt><dd>Yalnızca bağlı olduğun kişiler</dd></div>
+    <div><dt>Canlı konum</dt><dd>Kayıtlı yakınların, sen açtıysan</dd></div>
+    <div><dt>Buluşma noktası</dt><dd>Kayıtlı yakınların</dd></div>
+    <div><dt>Kayıp ilanı ve arama haritası</dt><dd>Bağlandığın kişiler ve onların bağlandıkları</dd></div>
+   </dl>
+  </section>
+  <section class="side open" aria-labelledby="s2">
+   <h2 id="s2">Herkese açık</h2>
+   <p>Menzildeki ve aktarma yolundaki bütün YANKI telefonları görür.</p>
+   <dl>
+    <div><dt>Yardım çağrısı</dt><dd>Adın, durumun, kısa notun ve eklediysen konumun</dd></div>
+    <div><dt>Güvendeyim</dt><dd>Adın ve eklediysen konumun</dd></div>
+    <div><dt>Sağlık kartı</dt><dd>Yalnızca yardım çağrına eklemeyi sen açtıysan</dd></div>
+    <div><dt>Adın</dt><dd>Ağ açıkken yakındaki telefonlar</dd></div>
+    <div><dt>Tatbikat</dt><dd>Adın ve deneme yaptığın</dd></div>
+   </dl>
+  </section>
+ </div>
+
+ <section>
+  <h2>Ne kadar kalır?</h2>
+  <ul class="rows">
+   <li><b>Yardım çağrısı</b><span>En fazla 24 saat, sen durdurunca hemen biter</span></li>
+   <li><b>Güvendeyim</b><span>15 dakika yayınlanır</span></li>
+   <li><b>Kayıp ilanı</b><span>7 gün</span></li>
+   <li><b>Arama haritası işaretleri</b><span>4 gün</span></li>
+   <li><b>Sohbet geçmişi ve sağlık kartı</b><span>Telefonunda şifreli durur, sen silene kadar</span></li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>İnternete ne gider?</h2>
+  <p>YANKI’nın bir sunucusu ve hesap sistemi yok. Mesajların, konumun ve çağrıların internete gitmez. İnternet varken uygulama yalnızca harita indirir ve GitHub’dan yeni sürüm olup olmadığına bakar. Yardım SMS’ini açtıysan SMS’ler operatörün üzerinden, şifresiz gider.</p>
+ </section>
+
+ <section>
+  <h2>Bilmen gerekenler</h2>
+  <ul class="plain">
+   <li><b>Çağrılar doğrulanmaz.</b> Aradaki telefonlar bir çağrıyı değiştiremez, ama biri sahte çağrı açabilir. Tanımadığın birine giderken dikkatli ol, 112’ye haber ver.</li>
+   <li><b>Bağımsız denetim yok.</b> Şifreleme bilinen standart yöntemlerle yapıldı, fakat dışarıdan bir güvenlik uzmanı tarafından denetlenmedi.</li>
+   <li><b>Yardım çağrısı açıkken bulunabilirsin.</b> Telefonun kurtarıcılar için küçük bir Bluetooth sinyali yayar. Sinyalde adın yok, kısa bir etiket var. Çağrıyı kapatınca durur.</li>
+   <li><b>Karşı taraf kopyalayabilir.</b> Gönderdiğin fotoğrafı veya mesajı alan kişi saklayabilir.</li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>İzinler ne için?</h2>
+  <ul class="rows">
+   <li><b>Yakındaki cihazlar</b><span>Telefonları birbirine bağlar. Olmadan ağ çalışmaz.</span></li>
+   <li><b>Konum</b><span>Yardım çağrına yerini ekler, seni haritada gösterir</span></li>
+   <li><b>Bildirim</b><span>Ekran kapalıyken çağrı ve mesajları haber verir</span></li>
+   <li><b>Mikrofon</b><span>Telsiz, ses kaydı ve sesli arama</span></li>
+   <li><b>Kamera</b><span>Yalnızca fotoğraf çekerken</span></li>
+   <li><b>SMS</b><span>Yalnızca Yardım SMS’ini açarsan</span></li>
+  </ul>
+ </section>
+ <p class="end"><a class="btn film" href="./">Ana sayfaya dön</a></p>
+</main>
+</body>
+</html>
